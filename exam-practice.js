@@ -37,7 +37,7 @@ function openMaterial(button){
  materialDialog.showModal();drawMaterial(true);
 }
 const levels=['','개념 확인','개념 적용','자료·종합 판단'];
-function state(module){return states[module]||(states[module]={active:module==='finance',base:'',teacher:false,revealed:{},filters:{year:'',grade:'',level:''},count:5,quiz:E.create(),notice:''});}
+function state(module){return states[module]||(states[module]={mode:module==='finance'?'exam':'basic',base:'',teacher:false,revealed:{},filters:{year:'',grade:'',level:''},count:5,quiz:E.create(),notice:''});}
 function source(q){return `${q.year}년 ${q.month}월 · 고${q.grade} 전국연합학력평가 · ${q.number}번`;}
 const btn=(label,action,extra='')=>{const primary=extra.includes('class="btn primary"');return `<button type="button" class="btn${primary?' primary':''}" data-ep="${action}" ${extra.replace('class="btn primary"','')}>${label}</button>`;};
 function filtered(module){return E.pool(D.questions,module,state(module).filters);}
@@ -91,8 +91,15 @@ function question(module){
 }
 function results(module){const s=state(module),r=E.result(s.quiz,D.questions),ids=Object.keys(s.quiz.first),names={capitalism:'자본주의의 갈피',cost:'기회비용 계산 실험실',ripple:'선택의 파장',finance:'돈의 갈피',trade:'무역의 갈피'},items=ids.map((id,i)=>{const q=D.questions.find(x=>x.id===id);return {label:i+1,correct:s.quiz.first[id]===q.correct,detail:source(q)};}),weak=[...new Set(ids.filter(id=>s.quiz.first[id]!==D.questions.find(q=>q.id===id).correct).map(id=>D.questions.find(q=>q.id===id).topic))];
 return `<section class="ep-results">${window.GalpiLearningRecord.render({session:s.resultSession,title:names[module],subject:'통합사회2',kind:'기출문제',teacher:s.teacher,score:r.score,total:r.total,complete:!!s.originalIds?.length&&s.originalIds.every(id=>Object.hasOwn(s.quiz.first,id)),items,good:[...new Set(ids.filter(id=>s.quiz.first[id]===D.questions.find(q=>q.id===id).correct).map(id=>D.questions.find(q=>q.id===id).topic))].filter(t=>!weak.includes(t)).join(' · '),weak:weak.join(' · '),caption:'이번 세트 · 각 문항의 첫 답변 기준',actions:btn(`틀린 같은 문제 다시 풀기 (${r.wrong.length})`,'review',r.wrong.length?'':'disabled')+btn('다른 기출문제 고르기','choose','class="btn primary"')})}<p>재도전해도 최초 정답 수는 바뀌지 않아요.${r.wrong.length?` 처음 틀린 ${r.wrong.length}문항 중 지금 다시 맞힌 문제는 ${r.resolved.length}개예요.`:''}</p><details open><summary>이번에 푼 문항과 출처</summary><ul class="ep-result-sources">${Object.keys(s.quiz.first).map(id=>{const q=D.questions.find(x=>x.id===id),correct=s.quiz.first[id]===q.correct;return `<li><span>${correct?'✓ 정답':'! 다시 확인'}</span><p>${esc(source(q))}<small>${esc(q.topic)}</small></p>${btn('문항·해설','show',`data-id="${id}"`)}</li>`;}).join('')}</ul></details></section>`;}
-function inner(module){const s=state(module),total=E.pool(D.questions,module).length;return `${s.base?`<div class="ep-mode-nav" role="group" aria-label="연습 종류"><button type="button" data-ep="mode-basic" aria-pressed="${!s.active}">기초 연습</button><button type="button" data-ep="mode-exam" aria-pressed="${s.active}">기출문제 <span>${total}</span></button></div>`:''}${!s.active?s.base:`<div class="ep-exam-content">${s.teacher?'<p class="ep-teacher">교사 시연 · 답을 선택한 뒤 정답·해설을 직접 공개해요.</p>':''}${s.quiz.result?results(module):s.choosing||!s.quiz.ids.length?intro(module):question(module)}<p class="ep-note">수치와 답은 출제 당시의 문항 조건을 따릅니다. 응답은 현재 페이지에만 남고 새로고침하면 초기화돼요.</p></div>`}`;}
-function wrap(module,base='',teacher=false,defaultBasic=false){if(!E.pool(D.questions,module).length)return base;const s=state(module);if(defaultBasic&&!s.initialModeSet){s.active=false;s.initialModeSet=true;}s.base=base;if(s.teacher!==teacher){s.teacher=teacher;s.revealed={};}return `<section class="exam-practice" data-exam-module="${module}">${inner(module)}</section>`;}
+function inner(module){
+ const s=state(module),total=E.pool(D.questions,module).length;
+ const teacherPractice=module==='cost'&&window.GalpiTeacherPractice;
+ const nav=s.base?`<div class="ep-mode-nav" role="group" aria-label="연습 종류"><button type="button" data-ep="mode-basic" aria-pressed="${s.mode==='basic'}">기초 연습</button><button type="button" data-ep="mode-exam" aria-pressed="${s.mode==='exam'}">기출문제 <span>${total}</span></button>${teacherPractice?`<button type="button" data-ep="mode-teacher" aria-pressed="${s.mode==='teacher'}">선생님 제공 연습문제</button>`:''}</div>`:'';
+ if(s.mode==='teacher'&&teacherPractice)return nav+teacherPractice.render(s.teacher);
+ if(s.mode==='basic')return nav+s.base;
+ return nav+`<div class="ep-exam-content">${s.teacher?'<p class="ep-teacher">교사 시연 · 답을 선택한 뒤 정답·해설을 직접 공개해요.</p>':''}${s.quiz.result?results(module):s.choosing||!s.quiz.ids.length?intro(module):question(module)}<p class="ep-note">수치와 답은 출제 당시의 문항 조건을 따릅니다. 응답은 현재 페이지에만 남고 새로고침하면 초기화돼요.</p></div>`;
+}
+function wrap(module,base='',teacher=false,defaultBasic=false){if(!E.pool(D.questions,module).length)return base;const s=state(module);if(module==='cost')window.GalpiTeacherPractice?.setTeacher(teacher);if(defaultBasic&&!s.initialModeSet){s.mode='basic';s.initialModeSet=true;}s.base=base;if(s.teacher!==teacher){s.teacher=teacher;s.revealed={};}return `<section class="exam-practice" data-exam-module="${module}">${inner(module)}</section>`;}
 function update(host,module,target=''){
  const previous=host.querySelector('.ep-question');
  const openByClass=new Map();
@@ -112,8 +119,9 @@ function update(host,module,target=''){
 function begin(s,items){if(!E.start(s.quiz,items))return;s.resultSession={};s.originalIds=[...items];s.revealed={};s.choosing=false;s.notice='';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ep]'),host=b?.closest('[data-exam-module]');if(!host||b.disabled)return;const module=host.dataset.examModule,s=state(module),z=s.quiz,a=b.dataset.ep,q=D.questions.find(x=>x.id===z.ids[z.pos]);let target='',position=window.scrollY;
 if(a==='material-open'){openMaterial(b);return;}
-else if(a==='mode-basic'){s.active=false;target='.ep-mode-nav';}
-else if(a==='mode-exam'){s.active=true;target='.ep-mode-nav';}
+else if(a==='mode-basic'){s.mode='basic';target='.ep-mode-nav';}
+else if(a==='mode-exam'){s.mode='exam';target='.ep-mode-nav';}
+else if(a==='mode-teacher'&&module==='cost'&&window.GalpiTeacherPractice){s.mode='teacher';target='[data-tp-heading]';}
 else if(a==='start'){begin(s,E.draw(filtered(module),s.count,z.seen));target='.ep-source';}
 else if(a==='single'){const item=filtered(module).find(x=>x.id===b.dataset.id);if(!item)return;begin(s,[item.id]);target='.ep-source';}
 else if(a==='choose'){s.choosing=true;target='.ep-heading h2';}
