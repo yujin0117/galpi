@@ -68,7 +68,13 @@
   border-radius: 15px;
   padding: clamp(15px, 2vw, 27px);
 }
-#content .teacher-practice .tp-sheet h2 { font-size: clamp(23px, 2.4vw, 33px); line-height: 1.2; margin: 3px 0 7px; color: var(--tp-ink); }
+#content .teacher-practice .tp-sheet h2 {
+  font-size: clamp(20px, 1.65vw, 24px);
+  line-height: 1.38;
+  margin: 4px 0 14px;
+  color: var(--learning-ink);
+}
+.tp-sheet .tp-prompt { line-height: 1.68; margin-bottom: 8px; }
 #content .teacher-practice .tp-sheet h3 { font-size: 1.07em; color: var(--tp-ink); margin: 0 0 8px; }
 .tp-sheet p { margin: 0 0 6px; }
 .tp-sheet .tp-topic { color: var(--tp-green); font-size: .79em; font-weight: 730; margin: 0; }
@@ -184,6 +190,10 @@
 .tp-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; margin-top: 12px; }
 .tp-footer p { margin: 0; color: var(--tp-muted); font-size: .77em; }
 @media (max-width: 640px) {
+  #content .teacher-practice .tp-sheet h2 {
+    font-size: clamp(18px, 4.6vw, 20px);
+    margin-bottom: 12px;
+  }
   .tp-alternatives, .tp-graph-open { grid-template-columns: 1fr; gap: 8px; }
   .tp-nav { gap: 0 9px; }
   .tp-graph svg { max-height: none; }
