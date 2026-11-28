@@ -54,7 +54,7 @@ function choices(q,selected,show,checked){
  const heading=aligned?`<div class="ep-choice-columns" aria-hidden="true"><span></span><span class="ep-choice-values">${columns.map(x=>`<span>${esc(x)}</span>`).join('')}</span></div>`:'';
  return `<div class="ep-choices ${aligned?'ep-column-choices':combination?'ep-combination-choices':''}" role="group" aria-label="기출 답 선택">${heading}${q.options.map((x,i)=>{
   const number=String.fromCharCode(0x2460+i),label=aligned?`aria-label="${number} ${esc(rows[i].map((cell,j)=>columns[j]+' '+cell).join(', '))}"`:'';
-  const value=aligned?`<span class="ep-choice-values">${rows[i].map(cell=>`<span>${esc(cell)}</span>`).join('')}</span>`:`<span>${esc(x)}</span>`;
+  const value=aligned?`<span class="ep-choice-values">${rows[i].map(cell=>`<span>${esc(cell)}</span>`).join('')}</span>`:`<span${window.GalpiDesign4?.active==='b'?` data-board-anchor="exam-choice-${i}"`:''}>${esc(x)}</span>`;
   return btn(`<span class="ep-choice-number">${number}</span>${value}${show&&i===q.correct?'<small>✓ 정답</small>':show&&i===selected&&i!==q.correct?'<small>! 나의 선택</small>':''}`,'answer',`data-index="${i}" ${label} aria-pressed="${selected===i}" ${checked?'disabled':''} data-status="${show&&i===q.correct?'correct':show&&i===selected?'wrong':''}"`);
  }).join('')}</div>`;
 }
@@ -68,6 +68,7 @@ function question(module){
   'jump',`data-index="${i}" aria-current="${i===z.pos?'step':'false'}" aria-label="세트 ${i+1}번 문제"`)).join('');
  return `<div class="ep-question-top">
   <nav class="ep-question-nav" aria-label="기출문제 번호">${jump}</nav>
+  ${q.id === '2026-2-09-11' && !window.GalpiDesign4?.active ? '<a href="design-4.html#design-4/b" class="learning-related-link">수업 집중 보기 →</a>' : ''}
   ${btn('다른 조건으로 고르기','choose')}
  </div>
  <article class="ep-question ep-paper-${layout}" data-question-id="${q.id}" data-points="${q.points}" aria-labelledby="ep-title-${module}">
@@ -137,5 +138,5 @@ else if(a==='show'){const id=b.dataset.id;if(!z.ids.includes(id))z.ids.push(id);
 else return;update(host,module,target);if(!target){host.querySelector(`[data-ep="${a}"]${b.dataset.index!==undefined?`[data-index="${b.dataset.index}"]`:''}`)?.focus({preventScroll:true});window.scrollTo({top:position,behavior:'instant'});}const announce=document.querySelector('#statusAnnouncer');if(announce&&a==='check')announce.textContent='정답과 해설이 표시되었어요.';
 });
 document.addEventListener('change',e=>{const t=e.target,host=t.closest('[data-exam-module]');if(!host||(!t.matches('[data-ep-filter]')&&!t.matches('[data-ep-count]')))return;const s=state(host.dataset.examModule);if(t.matches('[data-ep-filter]'))s.filters[t.dataset.epFilter]=t.value;else s.count=+t.value;update(host,host.dataset.examModule);host.querySelector(t.matches('[data-ep-filter]')?`[data-ep-filter="${t.dataset.epFilter}"]`:'[data-ep-count]')?.focus({preventScroll:true});});
-window.GalpiExamPractice=Object.freeze({wrap});
+window.GalpiExamPractice=Object.freeze({wrap, design4: () => {const s=state('capitalism'); s.mode='exam'; if(!s.quiz.ids.includes('2026-2-09-11'))begin(s,['2026-2-09-11']); return wrap('capitalism');}});
 })();

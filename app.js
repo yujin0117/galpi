@@ -43,7 +43,7 @@ function courseCard(which){
 function renderHome(){
   setNav(state.filter==='all'?'home':state.filter);
   const isAll=state.filter==='all';
-  root.innerHTML=`${isAll?window.GalpiBanner.render():window.GalpiBanner.subject(state.filter)}${isAll?'<div class="home-section-head"><h2>학습 콘텐츠</h2><small>하나씩 펼쳐 보는 개념의 갈피</small></div>':''}<section class="subject-grid" aria-label="과목별 학습 콘텐츠">${isAll||state.filter==='social'?courseCard('social'):''}${isAll||state.filter==='history'?courseCard('history'):''}</section><aside class="note-panel"><strong>일곱 가지 학습 갈피를 펼쳐 보세요.</strong> 통합사회2의 다섯 콘텐츠와 한국사2 ‘대한민국 경제 변화 연구소’ 기본편·심화편을 이용할 수 있습니다. 기본편은 그림으로 관계를 이해하고, 심화편은 자료로 근거를 탐구합니다.</aside>`;
+  root.innerHTML=`${isAll?window.GalpiBanner.render():window.GalpiBanner.subject(state.filter)}${isAll?'<div class="home-section-head"><h2>학습 콘텐츠</h2><a class="galpi-learning-entry" href="design-4.html#design-4/a">학생·수업 집중 보기 →</a></div>':''}<section class="subject-grid" aria-label="과목별 학습 콘텐츠">${isAll||state.filter==='social'?courseCard('social'):''}${isAll||state.filter==='history'?courseCard('history'):''}</section><aside class="note-panel"><strong>일곱 가지 학습 갈피를 펼쳐 보세요.</strong> 통합사회2의 다섯 콘텐츠와 한국사2 ‘대한민국 경제 변화 연구소’ 기본편·심화편을 이용할 수 있습니다. 기본편은 그림으로 관계를 이해하고, 심화편은 자료로 근거를 탐구합니다.</aside>`;
 }
 function switchTab(tab){state.tab=tab; renderModule();document.querySelector(`[data-tab="${tab}"][role=tab]`)?.focus({preventScroll:true});announce(document.querySelector(`[data-tab="${tab}"][role=tab]`)?.textContent+' 화면');}
 function renderModule(){
@@ -150,6 +150,6 @@ app.addEventListener('keydown',event=>{
  if(event.key==='Home')next=0;if(event.key==='End')next=tabs.length-1;
  if(next!==undefined){event.preventDefault();switchTab(tabs[next].dataset.tab);}
 });
-document.querySelector('#brandHome').addEventListener('click',()=>goHome());
+document.querySelector('button#brandHome')?.addEventListener('click',()=>goHome());
 renderHome();
 

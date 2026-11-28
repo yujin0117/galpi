@@ -3,4 +3,6 @@
 @media(min-width:1025px){
   .brand-logo{width:128px}
   .topbar{min-height:92px}
+.galpi-learning-entry { display:inline-flex; align-items:center; min-height:44px; color:var(--green); font-size:14px; font-weight:650; text-underline-offset:4px; }
+.galpi-learning-entry:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
 }
