@@ -851,6 +851,7 @@
   }
 
   const relayout = () => { layoutDirty = true; schedule(); };
+  host.addEventListener('galpi:layoutchange', relayout);
   window.addEventListener('scroll', relayout, {capture: true, passive: true});
   window.addEventListener('resize', relayout, {passive: true});
   window.visualViewport?.addEventListener('resize', relayout, {passive: true});

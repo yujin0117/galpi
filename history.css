@@ -80,13 +80,6 @@
 .hl-timeline>span:not([aria-hidden]){border:1px solid var(--learning-line);padding:8px;border-radius:6px}
 .hl-sources a{display:block;margin:14px 0}
 .hl-sources p{font-size:14px}
-.hl-projector .hl-icon{width:168px;height:156px}
-@media(min-width:901px){
-#content .hl-projector h1{font-size:38px}
-#content .hl-projector p,#content .hl-projector .btn,#content .hl-projector .hl-stack,#content .hl-projector .hl-diverge-row{font-size:18px}
-.hl-projector .hl-stack{height:42px;line-height:42px}
-.hl-projector .hl-scene{min-height:300px}
-}
 @media(max-width:900px){
 .hl-archive{gap:20px}
 .hl-scene{gap:20px}
@@ -113,7 +106,6 @@
 .hl-actions .btn{flex:1 1 auto}
 .hl-top-controls .teacher-setting{max-width:100%}
 .hl-source{font-size:13px!important}
-.hl-projector .hl-icon{width:112px;height:104px}
 }
 @keyframes hl-enter{
 from{opacity:.4;transform:translateY(4px)}
@@ -122,10 +114,8 @@ to{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
 .hl-scene{animation:none}
 }
-.history-lab .hl-zoom-control{display:inline-flex}
 #content:has(.history-lab):focus{outline:none}
 @media(max-width:900px){
-.history-lab .hl-zoom-control{display:none}
 }
 .history-lab .hl-low-cards .btn[aria-pressed=true] .hl-icon{color:var(--learning-surface)}
 @media(max-width:650px){

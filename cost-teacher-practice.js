@@ -95,7 +95,7 @@
              <option value="">선택하기</option><option value="known" ${value==='known'?'selected':''}>계산할 수 있어요</option>
              <option value="unknown" ${value==='unknown'?'selected':''}>편익의 금액이 제시되지 않았어요</option></select>`
           : `<input data-tp-field="${i}" type="text" maxlength="24" ${unit==='그릇'?'':'inputmode="numeric"'} autocomplete="off" required ${correct?'readonly':''} value="${esc(value)}" aria-invalid="${invalid}">${unit}`}
-          </span>${invalid && ['c','d'].includes(window.GalpiDesign4?.active)?`<span class="tp-field-hint">${name==='relative'?'한 그릇 더 만들 메뉴의 생산비를, 포기할 메뉴 한 그릇의 생산비로 나눠보세요.':i===0?'선택한 활동에서 실제로 내는 돈을 찾아보세요.':i===1?'포기한 활동에서 얻을 가치에서, 그 활동의 별도 비용을 빼요.':'명시적 비용과 암묵적 비용을 더했는지 확인해 보세요.'}</span>`:''}</label>`;
+          </span></label>`;
       }).join('')}</div>
       <div class="tp-actions">
         ${correct ? '' : '<button type="submit" class="tp-button tp-primary">답 확인</button>'}
@@ -128,20 +128,17 @@
       : [[labels[0],q.unit,0],['기회비용의 정확한 금액을 구할 수 있나요?','',amounts[1]]];
   }
 
-  function calculationAnswer(q, state) {
+  function choiceQuestion(q, state) {
     const alt = state.choice === null ? null : q.alternatives[state.choice];
-    if (!alt) return '';
-    return `<div class="tp-answer" data-board-anchor="answers">
+    return `${alternatives(q,state)}
+      <p class="tp-note">어느 대안을 선택해도 좋아요. 비용 계산과 근거만 확인합니다.</p>
+      ${alt ? `<div class="tp-answer" data-board-anchor="answers">
         <h3 tabindex="-1" data-tp-calc>${alt.name}의 기회비용을 구해 보세요</h3>
-        ${window.GalpiDesign4?.active==='c'?'<p class="l4-cost-cue">실제로 낸 돈은 선택한 활동에서, 포기한 가치는 다른 활동에서 찾아요.</p>':''}
         ${form('cost','선택한 대안의 비용',costFields(q,state), state, state.steps===0 ? '풀이 단계 열기' : '')}
         ${state.steps ? `<div class="tp-solution"><ol>${alt.steps.slice(0,state.steps).map((step,i) => `<li tabindex="-1" data-board-anchor="step-${i}"><strong>${labels[i]}</strong><span>${step}</span></li>`).join('')}</ol>
           ${state.steps<3 ? button(`${labels[state.steps]} 공개`,'reveal-cost') : `<p>${alt.note}</p>`}
         </div>` : ''}
-      </div>`;
-  }
-  function choiceQuestion(q, state) {
-    return `${alternatives(q,state)}<p class="tp-note">어느 대안을 선택해도 좋아요. 비용 계산과 근거만 확인합니다.</p>${calculationAnswer(q,state)}`;
+      </div>` : ''}`;
   }
 
   const money = amount => amount.toLocaleString('ko-KR') + '원';
@@ -150,9 +147,8 @@
   const combinations = q => Array.from({length:maxY(q)+1},(_, y) => [(q.budget-y*q.costY)/q.costX, y]);
   const maxFields = q => [['짜장면만 생산','그릇',maxX(q)],['짬뽕만 생산','그릇',maxY(q)]];
   const opportunityFields = q => [['짬뽕 1그릇의 기회비용 · 짜장면','그릇',q.costY/q.costX],['짜장면 1그릇의 기회비용 · 짬뽕','그릇',q.costX/q.costY]];
-  const isDesignGraph = () => window.GalpiDesign4?.active==='d';
-  const graphX = x => isDesignGraph()?64+x*48:48+x*34;
-  const graphY = y => isDesignGraph()?275-y*46:173-y*29;
+  const graphX = x => 48 + x * 34;
+  const graphY = y => 173 - y * 29;
   const comboLabel = ([x,y]) => `짜장면 ${x}그릇 · 짬뽕 ${y}그릇`;
 
   function movement(combos, state) {
@@ -166,7 +162,6 @@
   }
 
   function graph(q,state) {
-    if(isDesignGraph()) return window.GalpiDesign4.frontier(q,state,{combinations: combinations(q),delta: movement(combinations(q),state),x:graphX,y:graphY});
     const combos = combinations(q), delta = movement(combos,state);
     const points = combos.map(([x,y]) => `<path class="tp-grid-line" d="M48 ${graphY(y)}H388 M${graphX(x)} 28V173"/>
       <text x="${graphX(x)}" y="193" text-anchor="middle">${x}</text>
@@ -202,24 +197,19 @@
             ${form('relative','상대적 기회비용',opportunityFields(q),state,state.solution?'':'정답과 해설 공개')}
           </div>`}
       </div>
-    </div>${state.solution ? relativeSolution() : ''}`;
-  }
-
-  function relativeSolution() { return `<div class="tp-solution" data-board-anchor="relative-solution">
+    </div>${state.solution ? `<div class="tp-solution" data-board-anchor="relative-solution">
       <h3 tabindex="-1">같은 예산에서 바꿔 만들 수 있는 양</h3><p><b>짜장면 2그릇의 생산비 = 짬뽕 1그릇의 생산비</b></p>
       <p>짬뽕 1그릇의 기회비용은 <b>짜장면 2그릇</b>, 짜장면 1그릇의 기회비용은 <b>짬뽕 1/2그릇</b>이에요.</p>
       <p>예산을 모두 쓰는 조합은 x + 2y = 10 위에 있어요. 기울기는 −1/2이며, 생산비가 일정하므로 직선이에요.</p>
       <p>실제로는 그릇 단위로 만들어요. 1/2그릇은 단위당 상대적 기회비용이며, 이처럼 비용을 포기하는 재화의 양으로도 나타낼 수 있어요.</p>
-      <a href="${window.GalpiDesign4?.active === 'd' ? './#trade' : '#trade'}">비교우위와 무역에서 기회비용이 어떻게 활용되는지 알아보기 → 무역의 갈피</a>
-    </div>`; }
+      <a href="#trade">비교우위와 무역에서 기회비용이 어떻게 활용되는지 알아보기 → 무역의 갈피</a>
+    </div>` : ''}`;
+  }
 
   function render() {
     const q = questions[index], state = progress();
-    if(window.GalpiDesign4?.active === 'c' && index===0) return window.GalpiDesign4.daily(q, state, {alternatives: alternatives(q,state), answer: calculationAnswer(q,state)});
-    if(window.GalpiDesign4?.active === 'd' && index===2) return window.GalpiDesign4.noodles(q, state, {graph: graph(q,state), form: form('relative','상대적 기회비용',opportunityFields(q),state,state.solution?'':'정답과 해설 공개'), maximum: form('maximum','최대 생산량',maxFields(q),state,''), solution: state.solution?relativeSolution():''});
     return `<section class="teacher-practice" aria-label="선생님 제공 연습문제">
       <nav class="tp-nav" aria-label="문항 선택">${questions.map((item,i)=>`<button type="button" data-tp-index="${i}" ${i===index?'aria-current="step"':''}><span>${i+1}.</span> ${item.title}</button>`).join('')}</nav>
-      ${!window.GalpiDesign4?.active && index !== 1 ? `<a href="design-4.html#design-4/${index === 0 ? 'c' : 'd'}" class="learning-related-link">수업 집중 보기 →</a>` : ''}
       <article class="tp-sheet" data-board-screen="${q.id}" data-tp-id="${q.id}">
         <header data-board-anchor="prompt">
           <p class="tp-topic">${q.topic}</p><h2 data-tp-heading tabindex="-1">${q.title}</h2>
@@ -282,7 +272,7 @@
     if (correct && !teacher) {
       if (name==='maximum') state.graph = true;
       if (name==='relative') state.solution = true;
-      if (name==='cost') state.steps = window.GalpiDesign4?.active==='c'?3:Math.max(state.steps,1);
+      if (name==='cost') state.steps = Math.max(state.steps,1);
     }
     const destination = name==='maximum' && state.graph ? '.tp-graph h3' : `[data-tp-form="${name}"] [data-tp-feedback]`;
     replace(formNode.closest('.teacher-practice'),destination);
@@ -328,5 +318,5 @@
     }
   });
 
-  window.GalpiTeacherPractice = Object.freeze({render,setTeacher, design4: i => {index=i; return render();}});
+  window.GalpiTeacherPractice = Object.freeze({render,setTeacher});
 })();
