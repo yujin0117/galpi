@@ -21,7 +21,7 @@ html:has(.ep-question[data-practice-review]) { overflow-anchor: none; }
   --practice-height: 46px;
   --practice-leading: 1.55;
   color: var(--practice-ink);
-  font: 600 var(--practice-body)/var(--practice-leading) 'GALPI Classroom', 'Apple SD Gothic Neo', sans-serif;
+  font: var(--practice-body-weight, 600) var(--practice-body)/var(--practice-leading) 'GALPI Classroom', 'Apple SD Gothic Neo', sans-serif;
 }
 [data-classroom-view] #content :is(.ep-question, .teacher-practice)[data-practice-review] {
   --practice-body: 26px;
@@ -57,7 +57,7 @@ html:has(.ep-question[data-practice-review]) { overflow-anchor: none; }
 [data-classroom-view] #content .exam-practice .ep-question[data-practice-review] h2 { font-size: var(--practice-prompt); }
 #content .exam-practice .ep-question[data-practice-review] :is(.ep-evidence, .ep-feedback p) {
   font-size: var(--practice-body);
-  font-weight: 600;
+  font-weight: var(--practice-body-weight, 600);
   color: var(--practice-ink);
   line-height: var(--practice-leading);
 }
@@ -73,7 +73,7 @@ html:has(.ep-question[data-practice-review]) { overflow-anchor: none; }
   background: var(--practice-surface);
   color: var(--practice-ink);
   font-size: var(--practice-choice);
-  font-weight: 600;
+  font-weight: var(--practice-choice-weight, 600);
   line-height: var(--practice-leading);
   white-space: normal;
   word-break: normal;
@@ -128,7 +128,7 @@ html:has(.ep-question[data-practice-review]) { overflow-anchor: none; }
 [data-classroom-view] #content .teacher-practice[data-practice-review] .tp-sheet h2 { font-size: var(--practice-prompt); }
 #content .teacher-practice[data-practice-review] .tp-sheet :is(.tp-prompt, .tp-timeline .tp-alt-detail, .tp-solution, .tp-fields label) {
   font-size: var(--practice-body);
-  font-weight: 600;
+  font-weight: var(--practice-body-weight, 600);
   line-height: var(--practice-leading);
 }
 #content .teacher-practice[data-practice-review] .tp-sheet .tp-note { color: var(--practice-muted); font-size: 15px; line-height: 1.5; }

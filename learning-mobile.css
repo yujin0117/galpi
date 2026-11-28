@@ -1,0 +1,213 @@
+@media (max-width: 767px) {
+  body:not([data-classroom-view]) #app.shell:has(> #content > .learning-v2) {
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+
+  body:not([data-classroom-view]) #content > .learning-v2 {
+    --mobile-title: 26px;
+    --mobile-heading: 22px;
+    --mobile-subheading: 19px;
+    --mobile-prompt: 19px;
+    --mobile-body: 16px;
+    --mobile-label: 14px;
+    --mobile-result: 28px;
+    --mobile-source: 12px;
+    --mobile-regular: 400;
+    --mobile-control: 500;
+    --mobile-emphasis: 600;
+    --mobile-title-weight: 700;
+    --mobile-leading: 1.7;
+    --learning-question-size: var(--mobile-prompt);
+    --learning-ink: #18231f;
+  }
+
+  body:not([data-classroom-view]) #content > .learning-v2 > .learning-header h1 {
+    font-size: var(--mobile-title);
+    font-weight: var(--mobile-title-weight);
+    line-height: 1.25;
+  }
+
+  /* Korean History II uses these roles in the original and revised lessons. */
+  body:not([data-classroom-view]) #content > .history-lab {
+    --hl-question-size: var(--mobile-prompt);
+    --hl-source-size: var(--mobile-source);
+    font-size: var(--mobile-body);
+    font-weight: var(--mobile-regular);
+    line-height: var(--mobile-leading);
+  }
+
+  body:not([data-classroom-view]) #content > .history-lab[data-history-review] {
+    --hl-title-weight: var(--mobile-title-weight);
+    --hl-title: var(--mobile-title);
+    --hl-heading: var(--mobile-heading);
+    --hl-subheading: var(--mobile-subheading);
+    --hl-subheading-weight: var(--mobile-emphasis);
+    --hl-body: var(--mobile-body);
+    --hl-body-weight: var(--mobile-regular);
+    --hl-choice: var(--mobile-body);
+    --hl-choice-weight: var(--mobile-control);
+    --hl-graph: var(--mobile-label);
+    --hl-result: var(--mobile-result);
+    --hl-result-weight: var(--mobile-title-weight);
+    --hl-note: var(--mobile-label);
+    --hl-note-weight: var(--mobile-regular);
+    --hl-leading: var(--mobile-leading);
+  }
+
+  body:not([data-classroom-view]) #content .history-lab .ex-heading {
+    margin-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel {
+    padding: 12px 3px 16px;
+    border-inline: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(h2, .hl-workspace > section > h2) {
+    font-size: var(--mobile-heading);
+    font-weight: var(--mobile-title-weight);
+    line-height: 1.3;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(h3, h4) {
+    font-size: var(--mobile-subheading);
+    font-weight: var(--mobile-emphasis);
+    line-height: 1.35;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel .hl-question > h3 {
+    font-weight: var(--mobile-title-weight);
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-scene p, .hl-oil-eras p, .hl-lows-grid p, .hl-lows-overview > p, .hl-feedback p, .hl-recall, .hl-inquiry, .hl-archive article > p, .hl-two-cards p, .hl-user-copy) {
+    color: var(--learning-ink);
+    font-size: var(--mobile-body);
+    font-weight: var(--mobile-regular);
+    line-height: var(--mobile-leading);
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(p, li) :is(strong, b),
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-lows-grid .hl-lows-effect, .hl-world-trade .hl-trade-formula) {
+    font-weight: var(--mobile-emphasis);
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-source, .hl-source p, .hl-sources a) {
+    font-size: var(--mobile-source);
+    font-weight: var(--mobile-regular);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.ex-caption, .hl-industry-guide, .hl-step-count, .hl-question-label, .hl-answer-instruction, .hl-sources p) {
+    font-size: var(--mobile-label);
+    font-weight: var(--mobile-regular);
+    line-height: 1.55;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-legend, .hl-stack, .hl-stack-row, .hl-diverge-row, .hl-industry-bars .hl-stack, .hl-line-point b, .hl-number) {
+    font-size: var(--mobile-label);
+    font-weight: var(--mobile-control);
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-stat-cards strong, .hl-donut-ring b, .hl-industry-result > strong) {
+    font-size: var(--mobile-result);
+    font-weight: var(--mobile-title-weight);
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-question, .hl-lows-grid article, .hl-archive article, .hl-two-cards > section) {
+    padding-inline: 10px;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-graph-controls, .hl-answer-grid) { gap: 5px; }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel .hl-answer-grid .btn:is(button, [aria-pressed=true]) {
+    min-block-size: 46px;
+    padding: 8px 10px;
+    font-size: var(--mobile-body);
+    font-weight: var(--mobile-control);
+    line-height: 1.5;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(select, summary, .hl-cause-menu button) {
+    min-block-size: 44px;
+  }
+
+  body:not([data-classroom-view]) #content .history-lab #hl-panel select {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font-size: var(--mobile-body);
+  }
+
+  body:not([data-classroom-view]) #content .history-lab .hl-chart { padding-inline: 6px; }
+  body:not([data-classroom-view]) #content .history-lab .hl-industry-data th,
+  body:not([data-classroom-view]) #content .history-lab .hl-industry-data td {
+    padding: 6px;
+    font-size: var(--mobile-label);
+    overflow-wrap: anywhere;
+  }
+
+  /* Shared exercise and reading styles used in Integrated Social Studies II. */
+  body:not([data-classroom-view]) #content .learning-v2 :is(.ep-question, .teacher-practice)[data-practice-review] {
+    --practice-body: var(--mobile-body);
+    --practice-body-weight: var(--mobile-regular);
+    --practice-choice: var(--mobile-body);
+    --practice-choice-weight: var(--mobile-control);
+    --practice-prompt: var(--mobile-prompt);
+    --practice-activity: var(--mobile-subheading);
+    --practice-leading: var(--mobile-leading);
+  }
+
+  body:not([data-classroom-view]) #content .exam-practice .ep-question {
+    padding-inline: 4px;
+  }
+
+  body:not([data-classroom-view]) #content .exam-practice .ep-question h2 {
+    font-size: var(--mobile-prompt);
+    font-weight: var(--mobile-title-weight);
+  }
+
+  body:not([data-classroom-view]) #content .exam-practice .ep-question :is(.ep-evidence, .ep-feedback p),
+  body:not([data-classroom-view]) #content .learning-cost :is(.cost-formulas p, .cost-price-bridge header p, .cost-walkthrough-flow p:not(.cost-walkthrough-equation)),
+  body:not([data-classroom-view]) #content .ripple-basic :is(.rb-role-brief, .rb-right-scene p),
+  body:not([data-classroom-view]) #content .capitalism .cp-definition-text p,
+  body:not([data-classroom-view]) #content .finance :is(.fl-introduction, .fl-scene-copy) > p:not(.fl-eyebrow),
+  body:not([data-classroom-view]) #content .trade .tg-intro {
+    color: var(--learning-ink);
+    font-size: var(--mobile-body);
+    font-weight: var(--mobile-regular);
+    line-height: var(--mobile-leading);
+  }
+
+  body:not([data-classroom-view]) #content .learning-v2 :is(.ep-evidence, .tp-prompt, .cost-formulas, .cp-definition-text) :is(strong, b) {
+    font-weight: var(--mobile-emphasis);
+  }
+
+  body:not([data-classroom-view]) #content .learning-v2 :is(.ep-source-figure figcaption, .cost-source, .rb-source) {
+    font-size: var(--mobile-source);
+    font-weight: var(--mobile-regular);
+  }
+
+  body:not([data-classroom-view]) #content .exam-practice .ep-question .ep-choices .btn,
+  body:not([data-classroom-view]) #content .learning-v2 .learning-question-card .answer-option,
+  body:not([data-classroom-view]) #content .learning-cost .cost-lesson-choices button {
+    min-block-size: 46px;
+    font-size: var(--mobile-body);
+    font-weight: var(--mobile-control);
+    line-height: 1.5;
+  }
+
+  body:not([data-classroom-view]) #content .learning-v2 :is(.question-title, .tl-question),
+  body:not([data-classroom-view]) #content .learning-cost #cost-lesson-question {
+    font-size: var(--mobile-prompt);
+    font-weight: var(--mobile-title-weight);
+    line-height: 1.4;
+  }
+
+  body:not([data-classroom-view]) #content .teacher-practice[data-practice-review] .tp-sheet .tp-note {
+    font-size: var(--mobile-label);
+    font-weight: var(--mobile-regular);
+  }
+}

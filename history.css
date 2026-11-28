@@ -32,7 +32,7 @@
 .hl-low-cards small{font-size:12px}
 .hl-combined{padding:20px;background:var(--learning-subtle);border-radius:8px;font-size:16px}
 .hl-question{margin:24px 0}
-.hl-question>h3{font-size:18px!important;line-height:1.5}
+.hl-question>h3{font-size:var(--hl-question-size,18px)!important;line-height:1.5}
 .hl-question:focus-visible{outline:3px solid var(--learning-brand)}
 .hl-chart{margin:24px 0 30px;border-block:1px solid var(--learning-line);padding:20px 0;max-width:1000px}
 .hl-chart h3{margin-bottom:16px}
@@ -43,7 +43,7 @@
 .hl-light{background:#ccd4bd;color:var(--learning-ink)}
 .hl-stack-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;margin:12px 0;font-size:14px}
 .hl-stack{display:flex;height:36px;line-height:36px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;overflow:hidden;border-radius:4px}
-.hl-source{display:block;font-size:13px!important;color:var(--learning-muted);margin-top:18px;line-height:1.6}
+.hl-source{display:block;font-size:var(--hl-source-size,13px)!important;color:var(--learning-muted);margin-top:18px;line-height:1.6}
 .hl-source details{border:0;margin:8px 0;padding:0}
 .hl-source summary{min-height:32px;padding:4px 0;font-weight:500}
 .hl-source p{font-size:13px}
@@ -96,7 +96,7 @@
 .hl-low-cards .hl-icon{width:62px;height:60px}
 .hl-two-cards,.hl-archive{grid-template-columns:1fr;gap:16px}
 .hl-select-row{gap:12px}
-.hl-question>h3{font-size:17px!important}
+.hl-question>h3{font-size:var(--hl-question-size,17px)!important}
 .hl-stack-row{grid-template-columns:40px minmax(0,1fr);gap:8px}
 .hl-stack{font-size:12px}
 .hl-diverge-row{grid-template-columns:40px minmax(0,1fr) 66px;gap:8px;font-size:14px}
@@ -105,7 +105,7 @@
 .hl-stat-cards strong{font-size:20px;margin:0}
 .hl-actions .btn{flex:1 1 auto}
 .hl-top-controls .teacher-setting{max-width:100%}
-.hl-source{font-size:13px!important}
+.hl-source{font-size:var(--hl-source-size,13px)!important}
 }
 @keyframes hl-enter{
 from{opacity:.4;transform:translateY(4px)}

@@ -26,7 +26,7 @@
 .learning-v2 .learning-question-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.85fr)}
 .learning-v2 .learning-question-main{padding:28px;min-width:0}
 #content .learning-v2 .learning-overline{font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--learning-muted);margin:0 0 12px}
-#content .learning-v2 :is(.question-title,.tl-question){font-size:21px!important;line-height:1.6;margin:0 0 22px;letter-spacing:-.02em;color:var(--learning-brand);font-weight:650}
+#content .learning-v2 :is(.question-title,.tl-question){font-size:var(--learning-question-size,21px)!important;line-height:1.6;margin:0 0 22px;letter-spacing:-.02em;color:var(--learning-brand);font-weight:650}
 .learning-v2 .learning-evidence{padding:2px 0 18px}
 .learning-v2 .learning-evidence table{margin:0;background:var(--learning-surface)}
 .learning-v2 .learning-evidence th,.learning-v2 .learning-evidence td{border-color:var(--learning-line);padding:12px}
@@ -359,7 +359,7 @@ body:has(.learning-v2) .topbar .tagline{display:none}
 #content .learning-v2 .learning-question-layout{display:block}
 #content .learning-v2 .learning-question-meta{padding:13px;font-size:11px;gap:8px;flex-wrap:wrap}
 #content .learning-v2 .learning-question-main{padding:20px 15px}
-#content .learning-v2 :is(.question-title,.tl-question){font-size:18px!important;line-height:1.6}
+#content .learning-v2 :is(.question-title,.tl-question){font-size:var(--learning-question-size,18px)!important;line-height:1.6}
 #content .learning-v2 .learning-choice{padding:11px;gap:9px;font-size:14px;min-height:52px}
 #content .learning-v2 .learning-choice:is(.active,.correct,.wrong){padding:10px}
 #content .learning-v2 .learning-choice-state{font-size:10px;max-width:40px;white-space:normal}
