@@ -112,7 +112,7 @@
     font-weight: var(--mobile-control);
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-stat-cards strong, .hl-donut-ring b, .hl-industry-result > strong) {
+  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-stat-cards strong, .hl-industry-result > strong) {
     font-size: var(--mobile-result);
     font-weight: var(--mobile-title-weight);
   }

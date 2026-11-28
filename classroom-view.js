@@ -34,6 +34,9 @@
       entrance = null;
       setClassroom(false);
     }
+    const slot = panel?.closest('.learning-v2')?.querySelector('[data-classroom-slot]');
+    const destination = slot || document.body;
+    if (button.parentElement !== destination) destination.append(button);
     button.hidden = !panel;
     if (panel) {
       button.setAttribute('aria-controls', panel.id);
@@ -81,8 +84,10 @@
     } else {
       entrance = {panel, anchor: position.anchor, scroll: window.scrollY};
       setClassroom(true);
-      if (position.offset > 100) restorePosition({anchor: panel, offset: 16});
-      else restorePosition(position);
+      if (position.offset > 100) {
+        if (button.closest('[data-classroom-slot]')) window.scrollTo({top: 0, behavior: 'instant'});
+        else restorePosition({anchor: panel, offset: 16});
+      } else restorePosition(position);
       entrance.classroomScroll = window.scrollY;
     }
     content.dispatchEvent(new Event('galpi:layoutchange'));
