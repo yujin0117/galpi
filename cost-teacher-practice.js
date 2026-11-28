@@ -24,10 +24,10 @@
       prompt: '고등학교 졸업 후 4년제 대학 진학과 취업 중 하나를 선택한다면, 그 선택의 기회비용은 얼마일까요?',
       condition: '등록금과 급여는 4년 동안 일정하며, 다른 비용과 조건은 고려하지 않습니다.',
       alternatives: [
-        { name: '대학 진학', detail: '한 학기 등록금 <b>500만 원</b>', span: '총 8학기', ticks: ['1학년', '2학년', '3학년', '4학년'], total: '누적 등록금 4,000만 원', amounts: [4000, 9600, 13600],
+        { name: '대학 진학', detail: '한 학기 등록금 <b>500만 원</b>', icon: 'certificate', span: '총 8학기', ticks: ['1학년', '2학년', '3학년', '4학년'], total: '누적 등록금 4,000만 원', amounts: [4000, 9600, 13600],
           steps: ['등록금 500만 원 × 8학기 = <b>4,000만 원</b>', '포기한 급여 200만 원 × 48개월 = <b>9,600만 원</b>', '4,000만 원 + 9,600만 원 = <b>1억 3,600만 원</b>'],
           note: '두 선택을 같은 4년으로 맞춰 비교했어요. 진학하면서 실제로 내는 등록금과 포기한 4년치 급여를 함께 고려합니다.' },
-        { name: '취업', detail: '한 달 월급 <b>200만 원</b>', span: '총 48개월', ticks: ['1년 차', '2년 차', '3년 차', '4년 차'], total: '누적 급여 9,600만 원', amounts: [0, 'unknown'],
+        { name: '취업', detail: '한 달 월급 <b>200만 원</b>', icon: 'uniform', span: '총 48개월', ticks: ['1년 차', '2년 차', '3년 차', '4년 차'], total: '누적 급여 9,600만 원', amounts: [0, 'unknown'],
           steps: ['별도 지출이 없으므로 <b>0원</b>', '4년간 대학생활에서 얻는 편익 − 등록금(500만 원 × 8학기 = <b>4,000만 원</b>)', '대학생활의 편익 − <b>4,000만 원</b>'],
           note: '대학생활에서 얻는 지식, 경험, 진로 기회 등의 금전적 가치가 제시되지 않아 정확한 금액을 계산할 수 없어요. 두 선택을 같은 4년으로 맞춰 비교합니다.' }
       ]
@@ -42,14 +42,25 @@
   ];
 
   const labels = ['명시적 비용', '암묵적 비용', '기회비용'];
-  const pencil = {
+  const dailyIcons = {
     work: '<rect x="9" y="15" width="38" height="29" rx="5" fill="#d5e9de"/><path d="M21 15v-4h14v4M9 25c12 7 26 7 38 0M25 29h6v6h-6z"/>',
     movie: '<rect x="8" y="13" width="40" height="30" rx="4" fill="#f9e7db"/><path d="M19 13v30m18-30v30M8 23h11M8 33h11m18-10h11m-11 10h11m-23-11 8 6-8 6z"/>'
   };
+  const pictogram = icon => `<span class="tp-pictogram" data-icon="${icon}" aria-hidden="true">${window.GalpiLearningArt.scene(icon)}</span>`;
+  function bowl(icon) {
+    return `<span class="tp-pictogram tp-bowl" data-icon="${icon}" aria-hidden="true">
+      <svg viewBox="0 0 64 48" fill="none" stroke="#355b50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 24h46c-2 11-9 17-23 17S11 35 9 24Z" fill="#fff"/>
+        <ellipse cx="32" cy="24" rx="23" ry="8" fill="var(--tp-broth)"/>
+        <path d="M18 24q5-4 10 0t10 0 8 0" stroke="#f3e4bf"/>
+        ${icon === 'jajang' ? '<path d="m29 18 5-3m1 5 6-4" stroke="#b5d1b6"/>' : '<path d="m26 18 2-3m7 5 4-5" stroke="#f9d7bd"/>'}
+        <path d="M26 41v2h12v-2M23 10q3-3 1-6m9 6q3-3 1-6" stroke-width="1.5"/>
+      </svg></span>`;
+  }
   const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const button = (label, action, primary = false) =>
     `<button type="button" class="tp-button${primary ? ' tp-primary' : ''}" data-tp-action="${action}">${label}</button>`;
-  const newProgress = () => ({ choice: null, groups: {}, steps: 0, graph: false, combo: 2, previousCombo: null, solution: false });
+  const newProgress = () => ({ choice: null, groups: {}, steps: 0, graph: false, combo: 2, previousCombo: null, solution: false, costYear: 4 });
   const student = new Map();
   let presentation = new Map();
   let teacher = false, index = 0;
@@ -111,9 +122,9 @@
     return `<div class="tp-alternatives tp-${q.kind}" role="group" aria-label="대안 선택">
       ${q.alternatives.map((alt, i) => {
         const selected = state.choice===i;
-        const role = chosen ? (selected ? '선택한 대안' : '포기한 대안') : (alt.span || '');
+        const role = chosen ? (selected ? '선택한 대안' : '포기한 대안') : '';
         return `<button type="button" data-tp-choice="${i}" data-board-anchor="alternative-${i}" aria-pressed="${selected}">
-          ${alt.icon ? `<svg class="tp-icon" viewBox="0 0 56 56" aria-hidden="true">${pencil[alt.icon]}</svg>` : ''}
+          ${q.kind === 'daily' ? `<svg class="tp-icon" viewBox="0 0 56 56" aria-hidden="true">${dailyIcons[alt.icon]}</svg>` : pictogram(alt.icon)}
           <span class="tp-alt-copy"><span class="tp-alt-head"><strong>${alt.name}</strong>${role ? `<small>${role}</small>` : ''}</span>
           <span class="tp-alt-detail">${alt.detail}${alt.span ? ` · ${alt.span}` : ''}</span>
           ${alt.ticks ? `<span class="tp-ticks">${alt.ticks.map(tick => `<span>${tick}</span>`).join('')}</span>` : ''}</span>
@@ -128,17 +139,37 @@
       : [[labels[0],q.unit,0],['기회비용의 정확한 금액을 구할 수 있나요?','',amounts[1]]];
   }
 
+  function cumulativeRows(year, totals) {
+    const costs = totals.map(total => total * year / 4);
+    return costs.map((value, i) => `<div class="tp-cumulative-row">
+      <span>${['누적 등록금 · 명시적 비용','포기한 급여 · 암묵적 비용','누적 기회비용'][i]}</span>
+      <span class="tp-cumulative-track" aria-hidden="true"><i style="width:${value/totals[2]*100}%"></i></span>
+      <strong>${value.toLocaleString('ko-KR')}만 원</strong>
+    </div>`).join('');
+  }
+  function cumulative(q, state) {
+    return `<section class="tp-cumulative" data-board-anchor="cumulative-cost" aria-label="연도별 누적 비용">
+      <h3>대학에 다니는 동안 비용은 어떻게 쌓일까요?</h3>
+      <label>누적 비용을 볼 연도 <output data-tp-cost-year>${state.costYear}년 차</output>
+        <input type="range" min="1" max="4" step="1" value="${state.costYear}" aria-valuetext="${state.costYear}년 차" data-tp-year></label>
+      <div data-tp-cumulative aria-live="polite">${cumulativeRows(state.costYear, q.alternatives[0].amounts)}</div>
+      <p class="tp-note">두 대안의 편익도 함께 고려해야 어느 쪽이 더 합리적인지 판단할 수 있어요.</p>
+    </section>`;
+  }
+
   function choiceQuestion(q, state) {
     const alt = state.choice === null ? null : q.alternatives[state.choice];
+    const checked = state.groups.cost?.checked;
+    const canStudy = q.kind === 'timeline' && state.choice === 0 && (checked?.every(Boolean) && !teacher || state.steps === 3);
     return `${alternatives(q,state)}
       <p class="tp-note">어느 대안을 선택해도 좋아요. 비용 계산과 근거만 확인합니다.</p>
       ${alt ? `<div class="tp-answer" data-board-anchor="answers">
         <h3 tabindex="-1" data-tp-calc>${alt.name}의 기회비용을 구해 보세요</h3>
-        ${form('cost','선택한 대안의 비용',costFields(q,state), state, state.steps===0 ? '풀이 단계 열기' : '')}
+        ${form('cost','선택한 대안의 비용',costFields(q,state), state, state.steps === 0 && (checked || teacher) ? '풀이 단계 열기' : '')}
         ${state.steps ? `<div class="tp-solution"><ol>${alt.steps.slice(0,state.steps).map((step,i) => `<li tabindex="-1" data-board-anchor="step-${i}"><strong>${labels[i]}</strong><span>${step}</span></li>`).join('')}</ol>
           ${state.steps<3 ? button(`${labels[state.steps]} 공개`,'reveal-cost') : `<p>${alt.note}</p>`}
         </div>` : ''}
-      </div>` : ''}`;
+      </div>` : ''}${canStudy ? cumulative(q, state) : ''}`;
   }
 
   const money = amount => amount.toLocaleString('ko-KR') + '원';
@@ -150,6 +181,7 @@
   const graphX = x => 48 + x * 34;
   const graphY = y => 173 - y * 29;
   const comboLabel = ([x,y]) => `짜장면 ${x}그릇 · 짬뽕 ${y}그릇`;
+  function projections([x,y]) { return `M48 ${graphY(y)}H${graphX(x)}V173`; }
 
   function movement(combos, state) {
     if (state.previousCombo===null) return {path:'', text:'점을 선택하거나 슬라이더를 움직여 보세요.'};
@@ -157,7 +189,8 @@
     const signed = value => value>0 ? `+${value}` : `−${Math.abs(value)}`;
     return {
       path: `M${graphX(x0)} ${graphY(y0)}H${graphX(x1)}V${graphY(y1)}`,
-      text: `이번 이동 · 짜장면 ${signed(x1-x0)}그릇, 짬뽕 ${signed(y1-y0)}그릇`
+      text: state.solution ? `이번 이동 · 짜장면 ${signed(x1-x0)}그릇, 짬뽕 ${signed(y1-y0)}그릇`
+        : `이전 조합 · ${comboLabel([x0,y0])}`
     };
   }
 
@@ -169,32 +202,39 @@
     return `<figure class="tp-graph" data-board-anchor="frontier">
       <h3 tabindex="-1" data-tp-calc>가능한 생산 조합</h3>
       <svg viewBox="0 0 428 216" role="group" aria-label="짜장면과 짬뽕의 생산가능곡선. 조합을 선택하려면 그래프의 점이나 슬라이더를 사용하세요.">
+        <path class="tp-feasible" d="M48 173V${graphY(maxY(q))}L${graphX(maxX(q))} 173Z"/>
         ${points}
         <path class="tp-axis" d="M48 22V173H396"/>
         <line class="tp-frontier" x1="${graphX(0)}" y1="${graphY(maxY(q))}" x2="${graphX(maxX(q))}" y2="${graphY(0)}"/>
         <path class="tp-change" data-tp-change d="${delta.path}"/>
+        <path class="tp-projections" data-tp-projections d="${projections(combos[state.combo])}"/>
         <text x="12" y="15">짬뽕 (그릇)</text><text x="388" y="211" text-anchor="end">짜장면 (그릇)</text>
         ${combos.map(([x,y],i)=>`<g data-tp-point="${i}" role="button" tabindex="0" aria-label="${comboLabel([x,y])}" aria-pressed="${i===state.combo}">
           <circle class="tp-hit" cx="${graphX(x)}" cy="${graphY(y)}" r="18"/>
           <circle class="tp-dot" cx="${graphX(x)}" cy="${graphY(y)}" r="5"/>
         </g>`).join('')}
       </svg>
-      <label class="tp-range">짬뽕 생산량 조절 <input type="range" data-tp-slider min="0" max="${maxY(q)}" step="1" value="${state.combo}" aria-valuetext="${comboLabel(combos[state.combo])}"></label>
+      <div class="tp-range-controls">${button('−<span class="tp-visually-hidden"> 짬뽕 한 그릇 줄이기</span>', 'decrease')}
+        <label class="tp-range">짬뽕 생산량 조절 <input type="range" data-tp-slider min="0" max="${maxY(q)}" step="1" value="${state.combo}" aria-valuetext="${comboLabel(combos[state.combo])}"></label>
+        ${button('+<span class="tp-visually-hidden"> 짬뽕 한 그릇 늘리기</span>', 'increase')}</div>
       <figcaption><output data-tp-combo aria-live="polite">${comboLabel(combos[state.combo])}</output><span data-tp-delta>${delta.text}</span></figcaption>
     </figure>`;
   }
 
   function frontierQuestion(q,state) {
-    return `<dl class="tp-budget" aria-label="생산 조건">
-      <div><dt>생산 예산</dt><dd>${money(q.budget)}</dd></div><div><dt>짜장면 1그릇</dt><dd>${money(q.costX)}</dd></div><div><dt>짬뽕 1그릇</dt><dd>${money(q.costY)}</dd></div>
-      </dl><div class="tp-frontier-layout ${state.graph?'tp-graph-open':''}">
+    return `<div class="tp-frontier-layout ${state.graph?'tp-graph-open':''}">
       ${state.graph ? graph(q,state) : ''}
       <div class="tp-frontier-questions">
+        <dl class="tp-budget" aria-label="생산 조건" data-board-anchor="production-conditions">
+          <div><dt>생산 예산</dt><dd>${money(q.budget)}</dd></div>
+          <div><dt>${bowl('jajang')}짜장면 1그릇</dt><dd>${money(q.costX)}</dd></div>
+          <div><dt>${bowl('jjamppong')}짬뽕 1그릇</dt><dd>${money(q.costY)}</dd></div>
+        </dl>
         ${!state.graph ? `<div data-board-anchor="maximum"><h3>한 메뉴만 만든다면 최대 몇 그릇일까요?</h3>
           ${form('maximum','최대 생산량',maxFields(q),state,'최대 생산량과 그래프 공개')}</div>`
           : `<div class="tp-max-result" data-board-anchor="maximum">짜장면만 ${money(q.budget)} ÷ ${money(q.costX)} = <b>${maxX(q)}그릇</b><br>짬뽕만 ${money(q.budget)} ÷ ${money(q.costY)} = <b>${maxY(q)}그릇</b></div>
           <div data-board-anchor="relative"><h3>다른 메뉴를 몇 그릇 포기할까요?</h3>
-            ${form('relative','상대적 기회비용',opportunityFields(q),state,state.solution?'':'정답과 해설 공개')}
+            ${form('relative','상대적 기회비용',opportunityFields(q),state,!state.solution && (state.groups.relative?.checked || teacher) ? '정답과 해설 공개' : '')}
           </div>`}
       </div>
     </div>${state.solution ? `<div class="tp-solution" data-board-anchor="relative-solution">
@@ -208,7 +248,7 @@
 
   function render() {
     const q = questions[index], state = progress();
-    return `<section class="teacher-practice" aria-label="선생님 제공 연습문제">
+    return `<section class="teacher-practice" data-practice-review aria-label="선생님 제공 연습문제">
       <nav class="tp-nav" aria-label="문항 선택">${questions.map((item,i)=>`<button type="button" data-tp-index="${i}" ${i===index?'aria-current="step"':''}><span>${i+1}.</span> ${item.title}</button>`).join('')}</nav>
       <article class="tp-sheet" data-board-screen="${q.id}" data-tp-id="${q.id}">
         <header data-board-anchor="prompt">
@@ -247,6 +287,7 @@
     host.querySelector('[data-tp-combo]').textContent = comboLabel(coords[comboIndex]);
     host.querySelector('[data-tp-delta]').textContent = delta.text;
     host.querySelector('[data-tp-change]').setAttribute('d',delta.path);
+    host.querySelector('[data-tp-projections]').setAttribute('d',projections(coords[state.combo]));
   }
 
   document.addEventListener('input',event => {
@@ -254,6 +295,13 @@
     if (!host) return;
     const formNode = target.closest('[data-tp-form]');
     if (target.matches('[data-tp-slider]')) movePoint(host,Number(target.value));
+    else if (target.matches('[data-tp-year]')) {
+      const year = Number(target.value), state = progress();
+      state.costYear = year;
+      target.setAttribute('aria-valuetext',`${year}년 차`);
+      host.querySelector('[data-tp-cost-year]').textContent = `${year}년 차`;
+      host.querySelector('[data-tp-cumulative]').innerHTML = cumulativeRows(year, questions[index].alternatives[0].amounts);
+    }
     else if (formNode && target.matches('[data-tp-field]')) {
       const entry = group(progress(),formNode.dataset.tpForm);
       entry.values[Number(target.dataset.tpField)] = target.value;
@@ -285,6 +333,10 @@
     const {tpIndex,tpChoice,tpPoint,tpAction} = target.dataset;
     const state = progress();
     if (tpPoint!==undefined) {movePoint(host,Number(tpPoint));return;}
+    if (tpAction==='decrease' || tpAction==='increase') {
+      movePoint(host,state.combo+(tpAction==='increase'?1:-1));
+      return;
+    }
     if (tpIndex!==undefined || tpAction==='next' || tpAction==='previous') {
       index = tpIndex!==undefined ? Number(tpIndex) : index+(tpAction==='next'?1:-1);
       replace(host,'[data-tp-heading]');

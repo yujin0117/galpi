@@ -37,6 +37,7 @@ function openMaterial(button){
  materialDialog.showModal();drawMaterial(true);
 }
 const levels=['','개념 확인','개념 적용','자료·종합 판단'];
+const reviewQuestions = new Set(['2025-1-10-14', '2026-2-09-11', '2026-2-09-17', '2026-2-09-24']);
 function state(module){return states[module]||(states[module]={mode:module==='finance'?'exam':'basic',base:'',teacher:false,revealed:{},filters:{year:'',grade:'',level:''},count:5,quiz:E.create(),notice:''});}
 function source(q){return `${q.year}년 ${q.month}월 · 고${q.grade} 전국연합학력평가 · ${q.number}번`;}
 const btn=(label,action,extra='')=>{const primary=extra.includes('class="btn primary"');return `<button type="button" class="btn${primary?' primary':''}" data-ep="${action}" ${extra.replace('class="btn primary"','')}>${label}</button>`;};
@@ -55,7 +56,7 @@ function choices(q,selected,show,checked){
  return `<div class="ep-choices ${aligned?'ep-column-choices':combination?'ep-combination-choices':''}" role="group" aria-label="기출 답 선택">${heading}${q.options.map((x,i)=>{
   const number=String.fromCharCode(0x2460+i),label=aligned?`aria-label="${number} ${esc(rows[i].map((cell,j)=>columns[j]+' '+cell).join(', '))}"`:'';
   const value=aligned?`<span class="ep-choice-values">${rows[i].map(cell=>`<span>${esc(cell)}</span>`).join('')}</span>`:`<span>${esc(x)}</span>`;
-  return btn(`<span class="ep-choice-number">${number}</span>${value}${show&&i===q.correct?'<small>✓ 정답</small>':show&&i===selected&&i!==q.correct?'<small>! 나의 선택</small>':''}`,'answer',`data-index="${i}" ${label} aria-pressed="${selected===i}" ${checked?'disabled':''} data-status="${show&&i===q.correct?'correct':show&&i===selected?'wrong':''}"`);
+  return btn(`<span class="ep-choice-number">${number}</span>${value}${show&&i===q.correct?'<small>✓ 정답</small>':show&&i===selected&&i!==q.correct?`<small>! ${reviewQuestions.has(q.id)?'오답':'나의 선택'}</small>`:''}`,'answer',`data-index="${i}" ${label} aria-pressed="${selected===i}" ${checked?'disabled':''} data-status="${show&&i===q.correct?'correct':show&&i===selected?'wrong':''}"`);
  }).join('')}</div>`;
 }
 function question(module){
@@ -70,7 +71,7 @@ function question(module){
   <nav class="ep-question-nav" aria-label="기출문제 번호">${jump}</nav>
   ${btn('다른 조건으로 고르기','choose')}
  </div>
- <article class="ep-question ep-paper-${layout}" data-question-id="${q.id}" data-points="${q.points}" aria-labelledby="ep-title-${module}">
+ <article class="ep-question ep-paper-${layout}" ${reviewQuestions.has(q.id)?'data-practice-review':''} data-question-id="${q.id}" data-points="${q.points}" aria-labelledby="ep-title-${module}">
   <header class="ep-source"><p>${esc(source(q))}</p><span class="ep-source-kind">${levels[q.level]}${q.linked?' · 연계 기출':''}</span><span class="ep-points">[${esc(q.points)}점]</span></header>
   <h2 id="ep-title-${module}" tabindex="-1"><span class="ep-original-number">${q.number}.</span> <span class="ep-prompt">${esc(q.prompt)}</span></h2>
   <div class="ep-reading">
@@ -102,6 +103,7 @@ function inner(module){
 function wrap(module,base='',teacher=false,defaultBasic=false){if(!E.pool(D.questions,module).length)return base;const s=state(module);if(module==='cost')window.GalpiTeacherPractice?.setTeacher(teacher);if(defaultBasic&&!s.initialModeSet){s.mode='basic';s.initialModeSet=true;}s.base=base;if(s.teacher!==teacher){s.teacher=teacher;s.revealed={};}return `<section class="exam-practice" data-exam-module="${module}">${inner(module)}</section>`;}
 function update(host,module,target=''){
  const previous=host.querySelector('.ep-question');
+ const position=window.scrollY;
  const openByClass=new Map();
  for(const item of previous?.querySelectorAll('details')||[]){
   const states=openByClass.get(item.className)||[];
@@ -115,7 +117,16 @@ function update(host,module,target=''){
    item.open=Boolean(openByClass.get(item.className)?.shift());
   }
  }
- if(target){const el=host.querySelector(target);if(el){if(!el.hasAttribute('tabindex'))el.tabIndex=-1;el.focus({preventScroll:true});(target==='.ep-source'?host.querySelector('.ep-question-top'):el)?.scrollIntoView({block:target==='.ep-source'?'start':'nearest',behavior:'instant'});}}}
+ if(target){const el=host.querySelector(target);if(el){if(!el.hasAttribute('tabindex'))el.tabIndex=-1;
+  // Newly revealed explanations live below the reading and answer areas.
+  // Keep the current question on screen, then let the reader scroll to them.
+  if(target==='.ep-feedback'&&current?.hasAttribute('data-practice-review')){
+   current.querySelector('h2')?.focus({preventScroll:true});
+   window.scrollTo({top:position,behavior:'instant'});
+   return;
+  }
+  el.focus({preventScroll:true});(target==='.ep-source'?host.querySelector('.ep-question-top'):el)?.scrollIntoView({block:target==='.ep-source'?'start':'nearest',behavior:'instant'});
+ }}}
 function begin(s,items){if(!E.start(s.quiz,items))return;s.resultSession={};s.originalIds=[...items];s.revealed={};s.choosing=false;s.notice='';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ep]'),host=b?.closest('[data-exam-module]');if(!host||b.disabled)return;const module=host.dataset.examModule,s=state(module),z=s.quiz,a=b.dataset.ep,q=D.questions.find(x=>x.id===z.ids[z.pos]);let target='',position=window.scrollY;
 if(a==='material-open'){openMaterial(b);return;}

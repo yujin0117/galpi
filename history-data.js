@@ -5,6 +5,7 @@
     trade: { label: '사용자 제공 한국사2 113쪽 인용 자료 · 한국무역협회(2023)', note: '억 달러 · 기획안에 기재된 무역 수지 계열입니다. 경상 수지와 구분하며 최신 통계로 임의 교체하지 않았습니다.' },
     crisis: { label: '사용자 제공 한국사2 137쪽 인용 자료 · 통계청(2023)', note: '기획안에 제시된 통계 버전입니다. 성장률은 기준년 개편·추계 개정에 따라 다른 시점의 통계와 다를 수 있습니다.' },
     policy: { label: '국사편찬위원회 · 경제 성장과 경제 개발 계획', url: 'https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_e71_0030_0020_0030_0010' },
+    industrialPolicy: { label: '국가기록원 · 1970년대 중화학 공업 육성과 산업기지 개발', url: 'https://theme.archives.go.kr/next/industry/special1970.do' },
     oil: { label: '국사편찬위원회 · 석유파동', url: 'https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i500270' },
     lows: { label: '국사편찬위원회 · 한국 경제의 성장', url: 'https://contents.history.go.kr/eh_kk/teach/tong/iv/iv37.html' },
     imf: { label: 'IMF · 한국 위기 평가 보고서(2003)', url: 'https://ieo.imf.org/en/evaluations/completed/2003-0728-the-imf-and-recent-capital-account-crises-indonesia' },
@@ -21,9 +22,9 @@
     researchTitles: ['산업 구조 연구', '석유 파동과 3저', '1997 외환위기 연구', '빛과 그림자'],
     steps: ['예상하기', '그림으로 이해하기', '관계 완성하기', '기억해서 풀기', '역사에 연결하기'],
     lows: [
-      { title: '저유가', icon: 'oil', effect: '원유 가격 하락 → 수입 에너지 비용 부담 완화', context: '한국은 에너지 자원의 상당 부분을 수입했기 때문에 원유 가격 하락이 생산비 부담을 덜어 주었습니다.' },
-      { title: '저달러', icon: 'currency', effect: '주요 경쟁국 통화의 상대적 가치 변화 → 수출 가격 경쟁 여건 개선', context: '당시 달러 가치가 엔화 등 주요 경쟁국 통화에 비해 낮아지는 가운데 한국 수출품의 가격 경쟁 여건이 개선되었습니다. 달러 하락이 언제나 모든 나라의 수출에 유리한 것은 아닙니다.' },
-      { title: '저금리', icon: 'bank', effect: '국제 금리 하락 → 자금 조달 부담 완화에 도움', context: '국제 금리가 낮아지면 해외에서 빌린 돈의 이자 부담을 줄이는 데 도움이 됩니다. 국내외의 다른 조건도 함께 작용했습니다.' }
+      { title: '저유가', icon: 'oil', change: '국제 석유 가격 하락', effect: '원료·에너지 비용 부담 완화', context: '석유를 수입해 쓰는 공장은 원료와 연료를 사는 데 드는 부담이 줄었어요.' },
+      { title: '저달러', icon: 'currency', change: '달러 약세와 엔화 강세', effect: '한국 상품의 상대적 가격 경쟁력 개선', context: '엔화가 강해져 일본 상품의 해외 가격이 오르는 여건에서 한국 상품은 상대적으로 가격 경쟁에 유리해졌어요.' },
+      { title: '저금리', icon: 'bank', change: '국제 금리 하락', effect: '해외 차입의 이자 부담 완화', context: '해외에서 자금을 빌릴 때 드는 이자가 낮아져 자금 조달 부담을 덜 수 있었어요.' }
     ],
     crisisFlow: [
       { icon: 'bank', title: '외화 차입', text: '해외 금융기관에서 빌린 외화가 국내 금융기관을 거쳐 기업의 사업에 공급되었습니다.', cause: '금융 시장 개방과 외화 차입 확대' },
