@@ -15,7 +15,8 @@ function drawMaterial(fit=false){
 }
 function openMaterial(button){
  const src=button.dataset.src;
- if(!/^assets\/exams\/(?:materials\/[a-zA-Z0-9-]+\.png|[0-9-]+\.jpg)$/.test(src))return;
+ const historyPhoto=/^assets\/history\/[a-z0-9-]+\.jpg$/.test(src);
+ if(!historyPhoto&&!/^assets\/exams\/(?:materials\/[a-zA-Z0-9-]+\.png|[0-9-]+\.jpg)$/.test(src))return;
  if(!materialDialog){
   materialDialog=document.createElement('dialog');materialDialog.className='ep-material-viewer';
   materialDialog.setAttribute('aria-labelledby','ep-material-title');
@@ -33,6 +34,7 @@ function openMaterial(button){
  }
  materialOpener=button;materialZoom=1;materialFit=0;
  materialDialog.querySelector('h2').textContent=button.dataset.title;
+ materialDialog.querySelector('p').textContent=historyPhoto?'사진 원본입니다. 확대하면 이미지 영역 안에서 이동할 수 있어요.':'출제 원문 자료예요. 확대하면 이미지 영역 안에서 좌우로 이동할 수 있어요.';
  const img=materialDialog.querySelector('img');img.alt=button.dataset.alt;img.style.width='';img.src=src;
  materialDialog.showModal();drawMaterial(true);
 }
@@ -148,5 +150,5 @@ else if(a==='show'){const id=b.dataset.id;if(!z.ids.includes(id))z.ids.push(id);
 else return;update(host,module,target);if(!target){host.querySelector(`[data-ep="${a}"]${b.dataset.index!==undefined?`[data-index="${b.dataset.index}"]`:''}`)?.focus({preventScroll:true});window.scrollTo({top:position,behavior:'instant'});}const announce=document.querySelector('#statusAnnouncer');if(announce&&a==='check')announce.textContent='정답과 해설이 표시되었어요.';
 });
 document.addEventListener('change',e=>{const t=e.target,host=t.closest('[data-exam-module]');if(!host||(!t.matches('[data-ep-filter]')&&!t.matches('[data-ep-count]')))return;const s=state(host.dataset.examModule);if(t.matches('[data-ep-filter]'))s.filters[t.dataset.epFilter]=t.value;else s.count=+t.value;update(host,host.dataset.examModule);host.querySelector(t.matches('[data-ep-filter]')?`[data-ep-filter="${t.dataset.epFilter}"]`:'[data-ep-count]')?.focus({preventScroll:true});});
-window.GalpiExamPractice=Object.freeze({wrap});
+window.GalpiExamPractice=Object.freeze({wrap,openMaterial});
 })();

@@ -152,7 +152,8 @@
     const tab = lesson?.querySelector('[role="tabpanel"]');
     if (!tab) return null;
     const exam = tab.querySelector('.ep-question[data-question-id]');
-    const question = tab.querySelector('[data-board-question]');
+    const question = tab.querySelector(lesson.hasAttribute('data-history-unified')
+      ? '[data-board-question]:not(details:not([open]) *)' : '[data-board-question]');
     const target = exam || (question?.matches('.learning-question-card') ? question : tab);
     const keyedScreen = tab.dataset.boardScreen || tab.querySelector('[data-board-screen]')?.dataset.boardScreen || '';
     const steps = ['.step-marker', '.cost-example-modes [aria-pressed="true"]', '.cost-lesson-steps [aria-current="step"]',

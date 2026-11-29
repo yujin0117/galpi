@@ -1,5 +1,5 @@
 @media (max-width: 767px) {
-  body:not([data-classroom-view]) #app.shell:has(> #content > .learning-v2) {
+  body:not([data-classroom-view]) #app.shell:has(> #content > .learning-v2:not([data-history-unified])) {
     padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
   }
 
@@ -28,7 +28,7 @@
   }
 
   /* Korean History II uses these roles in the original and revised lessons. */
-  body:not([data-classroom-view]) #content > .history-lab {
+  body:not([data-classroom-view]) #content > .history-lab:not([data-history-unified]) {
     --hl-question-size: var(--mobile-prompt);
     --hl-source-size: var(--mobile-source);
     font-size: var(--mobile-body);
@@ -54,76 +54,76 @@
     --hl-leading: var(--mobile-leading);
   }
 
-  body:not([data-classroom-view]) #content .history-lab .ex-heading {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) .ex-heading {
     margin-top: 12px;
     padding-bottom: 10px;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel {
     padding: 12px 3px 16px;
     border-inline: 0;
     border-radius: 0;
     box-shadow: none;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(h2, .hl-workspace > section > h2) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(h2, .hl-workspace > section > h2) {
     font-size: var(--mobile-heading);
     font-weight: var(--mobile-title-weight);
     line-height: 1.3;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(h3, h4) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(h3, h4) {
     font-size: var(--mobile-subheading);
     font-weight: var(--mobile-emphasis);
     line-height: 1.35;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel .hl-question > h3 {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel .hl-question > h3 {
     font-weight: var(--mobile-title-weight);
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-scene p, .hl-oil-eras p, .hl-lows-grid p, .hl-lows-overview > p, .hl-feedback p, .hl-recall, .hl-inquiry, .hl-archive article > p, .hl-two-cards p, .hl-user-copy) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(.hl-scene p, .hl-oil-eras p, .hl-lows-grid p, .hl-lows-overview > p, .hl-feedback p, .hl-recall, .hl-inquiry, .hl-archive article > p, .hl-two-cards p, .hl-user-copy) {
     color: var(--learning-ink);
     font-size: var(--mobile-body);
     font-weight: var(--mobile-regular);
     line-height: var(--mobile-leading);
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(p, li) :is(strong, b),
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-lows-grid .hl-lows-effect, .hl-world-trade .hl-trade-formula) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(p, li) :is(strong, b),
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(.hl-lows-grid .hl-lows-effect, .hl-world-trade .hl-trade-formula) {
     font-weight: var(--mobile-emphasis);
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-source, .hl-source p, .hl-sources a) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(.hl-source, .hl-source p, .hl-sources a) {
     font-size: var(--mobile-source);
     font-weight: var(--mobile-regular);
     line-height: 1.55;
     overflow-wrap: anywhere;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.ex-caption, .hl-industry-guide, .hl-step-count, .hl-question-label, .hl-answer-instruction, .hl-sources p) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(.ex-caption, .hl-industry-guide, .hl-step-count, .hl-question-label, .hl-answer-instruction, .hl-sources p) {
     font-size: var(--mobile-label);
     font-weight: var(--mobile-regular);
     line-height: 1.55;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-legend, .hl-stack, .hl-stack-row, .hl-diverge-row, .hl-industry-bars .hl-stack, .hl-line-point b, .hl-number) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(.hl-legend, .hl-stack, .hl-stack-row, .hl-diverge-row, .hl-industry-bars .hl-stack, .hl-line-point b, .hl-number) {
     font-size: var(--mobile-label);
     font-weight: var(--mobile-control);
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-stat-cards strong, .hl-industry-result > strong) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(.hl-stat-cards strong, .hl-industry-result > strong) {
     font-size: var(--mobile-result);
     font-weight: var(--mobile-title-weight);
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-question, .hl-lows-grid article, .hl-archive article, .hl-two-cards > section) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(.hl-question, .hl-lows-grid article, .hl-archive article, .hl-two-cards > section) {
     padding-inline: 10px;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(.hl-graph-controls, .hl-answer-grid) { gap: 5px; }
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(.hl-graph-controls, .hl-answer-grid) { gap: 5px; }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel .hl-answer-grid .btn:is(button, [aria-pressed=true]) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel .hl-answer-grid .btn:is(button, [aria-pressed=true]) {
     min-block-size: 46px;
     padding: 8px 10px;
     font-size: var(--mobile-body);
@@ -131,19 +131,19 @@
     line-height: 1.5;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel :is(select, summary, .hl-cause-menu button) {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel :is(select, summary, .hl-cause-menu button) {
     min-block-size: 44px;
   }
 
-  body:not([data-classroom-view]) #content .history-lab #hl-panel select {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) #hl-panel select {
     min-inline-size: 0;
     max-inline-size: 100%;
     font-size: var(--mobile-body);
   }
 
-  body:not([data-classroom-view]) #content .history-lab .hl-chart { padding-inline: 6px; }
-  body:not([data-classroom-view]) #content .history-lab .hl-industry-data th,
-  body:not([data-classroom-view]) #content .history-lab .hl-industry-data td {
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) .hl-chart { padding-inline: 6px; }
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) .hl-industry-data th,
+  body:not([data-classroom-view]) #content .history-lab:not([data-history-unified]) .hl-industry-data td {
     padding: 6px;
     font-size: var(--mobile-label);
     overflow-wrap: anywhere;
