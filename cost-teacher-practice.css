@@ -145,7 +145,7 @@
   border-radius: 7px;
   color: var(--tp-green);
   font-weight: 700;
-  font-size: .85em !important;
+  font-size: .85em;
   min-height: 36px;
   padding: 4px 11px;
 }

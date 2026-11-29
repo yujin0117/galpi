@@ -68,16 +68,54 @@ const conceptSteps = [
   {heading:'편익과 기회비용을 비교해요.',body:'편익은 선택해서 얻는 만족이나 이득이에요. 순편익을 구할 때는 내가 선택한 쪽을 봐요. 그 선택의 편익에서 실제로 낸 돈과 포기한 이득을 모두 포함한 기회비용을 빼요.',phrase:'순편익 = 편익 − 기회비용'},
   {heading:'매몰 비용은 앞으로의 선택과 구분해요.',body:'이미 지불했고 되돌려 받을 수 없는 돈이나 시간은 매몰 비용입니다. 새로운 선택에서는 앞으로 발생할 비용과 편익을 비교해야 합니다.',phrase:'매몰 비용 → 향후 선택에서 제외'}
 ];
-function renderConcept(){const s=conceptSteps[state.conceptStep];return `<div class="main-grid"><section class="panel">${title('핵심 개념 익히기','교과서 74~75쪽 · 개념을 한 단계씩 살펴보세요.')}<div class="concept-summary"><div class="step-marker">STEP ${state.conceptStep+1} / ${conceptSteps.length}</div><h3 class="step-title">${s.heading}</h3><p class="step-body">${s.body}</p><div class="formula-em">${s.phrase}</div></div>${state.conceptStep===1?window.GalpiCostLearning.implicitWalkthrough():''}<div class="step-actions"><button type="button" class="btn" data-action="conceptPrev" ${state.conceptStep===0?'disabled':''}>이전</button><button type="button" class="btn primary" data-action="conceptNext">${state.conceptStep===3?'처음부터 보기':'다음 개념 →'}</button></div></section><aside class="panel">${title('알아 두기','기회비용을 이해하는 세 가지 핵심 문장')}${window.GalpiLearningArt.pathway([['wallet','명시적 비용','선택하면서 실제로 지출하는 비용'],['bag','암묵적 비용','포기한 최선의 대안에서 얻을 수 있었던 가치'],['certificate','기회비용','명시적 비용과 암묵적 비용을 함께 고려']],['+','='])}<p class="formula-note">* 비용·편익을 금액으로 비교하는 문제에서는 모든 수치를 동일한 기준으로 환산하여 계산합니다.</p><div class="row-actions"><button type="button" class="btn secondary" data-tab="textbook">기본 예제로 확인 →</button></div></aside></div>`}
+function renderConcept(){const s=conceptSteps[state.conceptStep];return `<div class="main-grid cost-concepts"><section class="panel">${title('핵심 개념 익히기','교과서 74~75쪽 · 개념을 한 단계씩 살펴보세요.')}<div class="concept-summary" data-practice-tone="${['green','blue','lavender','butter'][state.conceptStep]}"><div class="step-marker">개념 ${state.conceptStep+1} / ${conceptSteps.length}</div><h3 class="step-title">${s.heading}</h3><p class="step-body">${s.body}</p><div class="formula-em">${s.phrase}</div></div>${state.conceptStep===1?window.GalpiCostLearning.implicitWalkthrough():''}<div class="step-actions"><button type="button" class="btn" data-action="conceptPrev" ${state.conceptStep===0?'disabled':''}>이전</button><button type="button" class="btn primary" data-action="conceptNext">${state.conceptStep===3?'처음부터 보기':'다음 개념 →'}</button></div></section><aside class="panel">${title('알아 두기','기회비용을 이해하는 세 가지 핵심 문장')}${window.GalpiLearningArt.pathway([['wallet','명시적 비용','선택하면서 실제로 지출하는 비용'],['bag','암묵적 비용','포기한 최선의 대안에서 얻을 수 있었던 가치'],['certificate','기회비용','명시적 비용과 암묵적 비용을 함께 고려']],['+','='])}<p class="formula-note">* 비용·편익을 금액으로 비교하는 문제에서는 모든 수치를 동일한 기준으로 환산하여 계산합니다.</p><div class="row-actions"><button type="button" class="btn secondary" data-tab="textbook">기본 예제로 확인 →</button></div></aside></div>`}
 function renderTextbook(){return window.GalpiCostLearning.renderLesson(state.costLesson);}
 function getRows(){return state.simulation.slice(0,state.third?3:2).map(o=>({...o,base:o.benefit-o.cost}));}
 function compute(rows){const chosen=rows.map((x,i)=>{const otherBest=Math.max(0,...rows.filter((_,j)=>i!==j).map(o=>o.base));const implicit=otherBest;return {...x,implicit,opp:x.cost+implicit,net:x.benefit-(x.cost+implicit)}});const best=Math.max(0,...rows.map(x=>x.base));return {rows:chosen,bestIds:chosen.map((x,i)=>x.base===best?i:null).filter(x=>x!==null),none:best===0};}
 function simInput(i,field,id,value){
  const key=`${i}:${field}`,error=state.inputErrors[key];
- return `<input id="${id}" type="number" min="0" max="1000000" step="1" inputmode="numeric" data-sim="${key}" value="${esc(state.drafts[key]??value)}" aria-describedby="inputRange ${id}-error" aria-invalid="${!!error}"><p id="${id}-error" class="input-error" ${error?'':'hidden'}>${error||''}</p>`;
+ return `<div class="cost-input-line"><input id="${id}" type="number" min="0" max="1000000" step="1" inputmode="numeric" data-sim="${key}" value="${esc(state.drafts[key]??value)}" aria-describedby="inputRange ${id}-error" aria-invalid="${!!error}"><span aria-hidden="true">원</span></div><p id="${id}-error" class="input-error" ${error?'':'hidden'}>${error||''}</p>`;
 }
-function renderSimulation(){const rows=getRows();return `<div class="main-grid wide-narrow"><section class="panel">${title('조건을 직접 바꿔 보세요','편익과 가격을 조정하면 결과가 실시간으로 달라집니다.')}<div class="teacher-strip">금액은 원 단위입니다. 학습용 가상 상황이며, 대안 1·2의 처음 값은 교과서 75쪽 사례, 대안 3은 창작 예시입니다.</div><p id="inputRange" class="input-note">0~1,000,000원의 정수를 입력하세요. 아무것도 선택하지 않기의 편익·가격은 모두 0원입니다.</p>${rows.map((item,i)=>`<div class="sim-option"><div class="option-title"><span class="studio-option-art">${window.GalpiLearningArt.scene(['tteokbokki','gimbap','lunch'][i])}</span><h3>대안 ${i+1} · ${item.name}</h3><small>값 직접 입력</small></div><div class="number-row"><label for="price${i}">가격 (명시적 비용)</label><div>${simInput(i,'cost',`price${i}`,item.cost)}</div></div><div class="number-row"><label for="benefit${i}">편익 (금전 가치 환산)</label><div>${simInput(i,'benefit',`benefit${i}`,item.benefit)}</div></div></div>`).join('')}<div class="row-actions"><button type="button" class="btn secondary" data-action="toggleThird">${state.third?'세 번째 대안 제거':'세 번째 대안 추가 +'}</button><button type="button" class="btn" data-action="resetSim">교과서 값으로 초기화</button></div></section><section class="panel">${title('계산 결과','선택한 대안과 포기한 대안의 가치를 비교해 보세요.')}<div id="simOutput">${simulationOutput()}</div></section></div>`}
-function simulationOutput(){if(Object.keys(state.inputErrors).some(key=>Number(key.split(':')[0])<(state.third?3:2)))return `<div class="empty" role="status"><h3>입력값을 확인해 주세요.</h3><p>표시된 오류를 수정하면 계산 결과가 다시 나타납니다.</p></div>`;const {rows,bestIds,none}=compute(getRows());const max=Math.max(1000,...rows.map(x=>Math.abs(x.base)));const chart=rows.map((x,i)=>`<div class="bar-group ${bestIds.includes(i)?'best':''}"><span class="bar-label">${x.name.split(' ')[0]}</span><div class="bar-track" title="가격을 뺀 편익 ${won(x.base)}"><div class="bar-fill" style="width:${Math.max(0,x.base)/max*100}%"></div></div><b>${won(x.base)}</b></div>`).join('');return `<div class="visual-box"><h4>편익 − 명시적 비용 비교</h4><div class="bar-chart">${chart}</div><p class="formula-note">막대는 0원 이상의 값을 표시합니다. 오른쪽 금액으로 음수도 확인할 수 있어요.</p></div><div class="sim-result"><h3>대안별 기회비용</h3>${rows.map(x=>`<p class="outcome"><strong>${x.name}</strong><br>명시적 비용 ${won(x.cost)} + 암묵적 비용 ${won(x.implicit)} = <b>${won(x.opp)}</b><br>순편익 ${won(x.net)}</p>`).join('<hr style="border:0;border-top:1px solid #dce4da;margin:13px 0">')}<p style="font-weight:750;font-size:15px;color:var(--green)">${none?(bestIds.length?`동률인 가장 유리한 선택: ${bestIds.map(i=>rows[i].name).join(' 또는 ')} 또는 아무것도 선택하지 않기`:'현재 가장 유리한 선택: 아무것도 선택하지 않기'):`현재 가장 유리한 선택: ${bestIds.map(i=>rows[i].name).join(' 또는 ')}`}</p><p class="formula-note">동률이면 복수의 선택을 함께 표시합니다. 포기하는 대안에 ‘아무것도 선택하지 않기(0원)’를 포함해 계산합니다.</p></div>`}
+const simulationOptions = [['tteokbokki','rose','#914853'],['gimbap','blue','#31577a'],['lunch','lavender','#63517f']];
+function renderSimulation(){
+ const rows=getRows();
+ return `<article class="cost-simulation">
+  <header>${title('조건을 직접 바꿔 보세요','편익과 가격을 바꾸면 그래프와 계산 결과가 함께 바뀌어요.')}</header>
+  <div class="cost-simulation-layout">
+   <section aria-label="대안별 조건">
+    <p id="inputRange" class="input-note">0~1,000,000원의 정수를 입력하세요. 아무것도 선택하지 않기의 편익과 가격은 0원이에요.</p>
+    ${rows.map((item,i)=>`<section class="cost-sim-inputs" data-practice-tone="${simulationOptions[i][1]}">
+     <h3>${window.GalpiLearningArt.scene(simulationOptions[i][0])}${item.name}</h3>
+     <div class="cost-sim-fields"><label for="price${i}">가격 · 명시적 비용</label><div>${simInput(i,'cost',`price${i}`,item.cost)}</div></div>
+     <div class="cost-sim-fields"><label for="benefit${i}">편익 · 만족을 평가한 값</label><div>${simInput(i,'benefit',`benefit${i}`,item.benefit)}</div></div>
+    </section>`).join('')}
+    <div class="row-actions"><button type="button" class="btn secondary" data-action="toggleThird">${state.third?'세 번째 대안 제거':'세 번째 대안 추가 +'}</button><button type="button" class="btn" data-action="resetSim">교과서 값으로 초기화</button></div>
+    <p class="formula-note">떡볶이와 김밥의 처음 값은 교과서 75쪽 사례를 따릅니다. 도시락은 학습용 예시입니다.</p>
+   </section>
+   <section class="cost-sim-results" aria-label="계산 결과"><div id="simOutput">${simulationOutput()}</div></section>
+  </div>
+ </article>`;
+}
+function simulationOutput(){
+ if(Object.keys(state.inputErrors).some(key=>Number(key.split(':')[0])<(state.third?3:2)))return `<div class="empty" role="status"><h3>입력값을 확인해 주세요.</h3><p>표시된 오류를 수정하면 계산 결과가 다시 나타납니다.</p></div>`;
+ const {rows,bestIds,none}=compute(getRows());
+ const chart=window.GalpiLabUI.bars('편익 − 명시적 비용 비교',rows.map((row,i)=>({
+  label:row.name.split(' ')[0],value:row.base,color:simulationOptions[i][2]
+ })),{unit:'원'});
+ const best=bestIds.map(i=>rows[i].name);
+ if(none)best.push('아무것도 선택하지 않기');
+ return `${chart}<div class="sim-result">
+  <h3>기회비용과 순편익</h3>
+  ${rows.map(row=>`<section class="cost-sim-outcome"><h4>${row.name}</h4><dl>
+   <div data-practice-tone="rose"><dt>명시적 비용</dt><dd>${won(row.cost)}</dd></div>
+   <div data-practice-tone="blue"><dt>암묵적 비용</dt><dd>${won(row.implicit)}</dd></div>
+   <div data-practice-tone="green"><dt>기회비용</dt><dd>${won(row.opp)}</dd></div>
+   <div data-practice-tone="lavender"><dt>순편익</dt><dd>${won(row.net)}</dd></div>
+  </dl></section>`).join('')}
+  <p class="cost-sim-best">${best.length>1?'동률인 가장 유리한 선택':'현재 가장 유리한 선택'} <strong>${best.join(' 또는 ')}</strong></p>
+  <p class="formula-note">기회비용은 명시적 비용과 암묵적 비용을 더한 값이에요. 포기한 대안에는 ‘아무것도 선택하지 않기(0원)’도 포함해요.</p>
+ </div>`;
+}
 function updateSim(){const el=document.querySelector('#simOutput');if(el)el.innerHTML=simulationOutput();}
 const randMoney = (lo,hi)=>rand(lo,hi)*500;
 function numericOptions(correct,distractors=[]){const s=new Set([correct]);distractors.filter(Number.isFinite).forEach(v=>{if(s.size<4)s.add(v)});let step=500;while(s.size<4){const alt=correct+(s.size%2===0?-1:1)*step;if(!s.has(alt))s.add(alt);step+=500;}return shuffle([...s]).map(won)}

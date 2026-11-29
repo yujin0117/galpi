@@ -39,7 +39,6 @@ function openMaterial(button){
  materialDialog.showModal();drawMaterial(true);
 }
 const levels=['','개념 확인','개념 적용','자료·종합 판단'];
-const reviewQuestions = new Set(['2025-1-10-14', '2026-2-09-11', '2026-2-09-17', '2026-2-09-24']);
 function state(module){return states[module]||(states[module]={mode:module==='finance'?'exam':'basic',base:'',teacher:false,revealed:{},filters:{year:'',grade:'',level:''},count:5,quiz:E.create(),notice:''});}
 function source(q){return `${q.year}년 ${q.month}월 · 고${q.grade} 전국연합학력평가 · ${q.number}번`;}
 const btn=(label,action,extra='')=>{const primary=extra.includes('class="btn primary"');return `<button type="button" class="btn${primary?' primary':''}" data-ep="${action}" ${extra.replace('class="btn primary"','')}>${label}</button>`;};
@@ -58,7 +57,7 @@ function choices(q,selected,show,checked){
  return `<div class="ep-choices ${aligned?'ep-column-choices':combination?'ep-combination-choices':''}" role="group" aria-label="기출 답 선택">${heading}${q.options.map((x,i)=>{
   const number=String.fromCharCode(0x2460+i),label=aligned?`aria-label="${number} ${esc(rows[i].map((cell,j)=>columns[j]+' '+cell).join(', '))}"`:'';
   const value=aligned?`<span class="ep-choice-values">${rows[i].map(cell=>`<span>${esc(cell)}</span>`).join('')}</span>`:`<span>${esc(x)}</span>`;
-  return btn(`<span class="ep-choice-number">${number}</span>${value}${show&&i===q.correct?'<small>✓ 정답</small>':show&&i===selected&&i!==q.correct?`<small>! ${reviewQuestions.has(q.id)?'오답':'나의 선택'}</small>`:''}`,'answer',`data-index="${i}" ${label} aria-pressed="${selected===i}" ${checked?'disabled':''} data-status="${show&&i===q.correct?'correct':show&&i===selected?'wrong':''}"`);
+  return btn(`<span class="ep-choice-number">${number}</span>${value}${show&&i===q.correct?'<small>✓ 정답</small>':show&&i===selected&&i!==q.correct?'<small>× 나의 선택</small>':''}`,'answer',`data-index="${i}" ${label} aria-pressed="${selected===i}" ${checked?'disabled':''} data-status="${show&&i===q.correct?'correct':show&&i===selected?'wrong':''}"`);
  }).join('')}</div>`;
 }
 function question(module){
@@ -73,17 +72,17 @@ function question(module){
   <nav class="ep-question-nav" aria-label="기출문제 번호">${jump}</nav>
   ${btn('다른 조건으로 고르기','choose')}
  </div>
- <article class="ep-question ep-paper-${layout}" ${reviewQuestions.has(q.id)?'data-practice-review':''} data-question-id="${q.id}" data-points="${q.points}" aria-labelledby="ep-title-${module}">
+ <article class="ep-question ep-paper-${layout}" data-question-id="${q.id}" data-points="${q.points}" aria-labelledby="ep-title-${module}">
   <header class="ep-source"><p>${esc(source(q))}</p><span class="ep-source-kind">${levels[q.level]}${q.linked?' · 연계 기출':''}</span><span class="ep-points">[${esc(q.points)}점]</span></header>
   <h2 id="ep-title-${module}" tabindex="-1"><span class="ep-original-number">${q.number}.</span> <span class="ep-prompt">${esc(q.prompt)}</span></h2>
   <div class="ep-reading">
    <div class="ep-evidence" data-board-anchor="exam-evidence">${q.body}</div>
-   <div class="ep-response">
+   <div class="ep-response" data-board-anchor="exam-response">
     ${choices(q,selected,show,z.checked[q.id])}
     ${!show?btn(s.teacher?'정답·해설 공개':'정답 확인','check',`class="btn primary" ${selected===undefined?'disabled':''}`):''}
+    ${feedback(q,s)}
    </div>
   </div>
-  ${feedback(q,s)}
   <details class="ep-original"><summary>출제 원문 확인</summary>
    ${btn('원문을 크게 보기 ↗','material-open',`data-src="${esc(q.image)}" data-title="${esc(source(q))}" data-alt="${esc(sourceAlt)}"`)}
    <img src="${q.image}" alt="${esc(sourceAlt)}" loading="lazy">
@@ -120,9 +119,8 @@ function update(host,module,target=''){
   }
  }
  if(target){const el=host.querySelector(target);if(el){if(!el.hasAttribute('tabindex'))el.tabIndex=-1;
-  // Newly revealed explanations live below the reading and answer areas.
-  // Keep the current question on screen, then let the reader scroll to them.
-  if(target==='.ep-feedback'&&current?.hasAttribute('data-practice-review')){
+  // Keep the selection in view when the explanation expands below it.
+  if(target==='.ep-feedback'&&current){
    current.querySelector('h2')?.focus({preventScroll:true});
    window.scrollTo({top:position,behavior:'instant'});
    return;

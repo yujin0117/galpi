@@ -150,16 +150,6 @@
   }
 
   /* Shared exercise and reading styles used in Integrated Social Studies II. */
-  body:not([data-classroom-view]) #content .learning-v2 :is(.ep-question, .teacher-practice)[data-practice-review] {
-    --practice-body: var(--mobile-body);
-    --practice-body-weight: var(--mobile-regular);
-    --practice-choice: var(--mobile-body);
-    --practice-choice-weight: var(--mobile-control);
-    --practice-prompt: var(--mobile-prompt);
-    --practice-activity: var(--mobile-subheading);
-    --practice-leading: var(--mobile-leading);
-  }
-
   body:not([data-classroom-view]) #content .exam-practice .ep-question {
     padding-inline: 4px;
   }
@@ -204,10 +194,5 @@
     font-size: var(--mobile-prompt);
     font-weight: var(--mobile-title-weight);
     line-height: 1.4;
-  }
-
-  body:not([data-classroom-view]) #content .teacher-practice[data-practice-review] .tp-sheet .tp-note {
-    font-size: var(--mobile-label);
-    font-weight: var(--mobile-regular);
   }
 }

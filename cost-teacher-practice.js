@@ -10,10 +10,10 @@
       prompt: '토요일 오후 3시간 동안 두 활동 중 하나만 선택할 수 있어요. 어떤 활동을 선택하고, 그 선택의 기회비용은 얼마일까요?',
       condition: '아르바이트에 드는 별도 비용은 없다고 가정합니다.',
       alternatives: [
-        { name: '아르바이트', detail: '시급 <b>12,000원</b> · 3시간 근무', icon: 'work', amounts: [0, 'unknown'],
+        { name: '아르바이트', rate: '12,000원', detail: '시간당 급여 · 3시간 근무', tone: 'blue', icon: 'work', amounts: [0, 'unknown'],
           steps: ['별도 지출이 없으므로 <b>0원</b>', '영화 관람의 편익 − 관람료 <b>10,000원</b>', '영화 관람의 편익 − <b>10,000원</b>'],
           note: '썸남과 영화를 보며 얻는 만족감의 금전적 가치가 제시되지 않아 정확한 금액을 계산할 수 없어요.' },
-        { name: '영화 관람', detail: '썸남과 3시간 관람 · 내가 내는 관람료 <b>10,000원</b>', icon: 'movie', amounts: [10000, 36000, 46000],
+        { name: '영화 관람', rate: '10,000원', detail: '내가 내는 관람료 · 썸남과 3시간 관람', tone: 'butter', icon: 'movie', amounts: [10000, 36000, 46000],
           steps: ['내가 내는 관람료 <b>10,000원</b>', '포기한 아르바이트 급여 12,000원 × 3시간 = <b>36,000원</b>', '10,000원 + 36,000원 = <b>46,000원</b>'],
           note: '영화를 보며 얻는 만족감과 기회비용을 비교하면 자신의 선택을 판단할 수 있어요.' }
       ]
@@ -24,10 +24,10 @@
       prompt: '고등학교 졸업 후 4년제 대학 진학과 취업 중 하나를 선택한다면, 그 선택의 기회비용은 얼마일까요?',
       condition: '등록금과 급여는 4년 동안 일정하며, 다른 비용과 조건은 고려하지 않습니다.',
       alternatives: [
-        { name: '대학 진학', detail: '한 학기 등록금 <b>500만 원</b>', icon: 'certificate', span: '총 8학기', ticks: ['1학년', '2학년', '3학년', '4학년'], total: '누적 등록금 4,000만 원', amounts: [4000, 9600, 13600],
+        { name: '대학 진학', rate: '500만 원', detail: '한 학기 등록금 · 총 8학기', tone: 'lavender', icon: 'certificate', ticks: ['1학년', '2학년', '3학년', '4학년'], total: '누적 등록금 4,000만 원', amounts: [4000, 9600, 13600],
           steps: ['등록금 500만 원 × 8학기 = <b>4,000만 원</b>', '포기한 급여 200만 원 × 48개월 = <b>9,600만 원</b>', '4,000만 원 + 9,600만 원 = <b>1억 3,600만 원</b>'],
           note: '두 선택을 같은 4년으로 맞춰 비교했어요. 진학하면서 실제로 내는 등록금과 포기한 4년치 급여를 함께 고려합니다.' },
-        { name: '취업', detail: '한 달 월급 <b>200만 원</b>', icon: 'uniform', span: '총 48개월', ticks: ['1년 차', '2년 차', '3년 차', '4년 차'], total: '누적 급여 9,600만 원', amounts: [0, 'unknown'],
+        { name: '취업', rate: '200만 원', detail: '한 달 월급 · 총 48개월', tone: 'blue', icon: 'uniform', ticks: ['1년 차', '2년 차', '3년 차', '4년 차'], total: '누적 급여 9,600만 원', amounts: [0, 'unknown'],
           steps: ['별도 지출이 없으므로 <b>0원</b>', '4년간 대학생활에서 얻는 편익 − 등록금(500만 원 × 8학기 = <b>4,000만 원</b>)', '대학생활의 편익 − <b>4,000만 원</b>'],
           note: '대학생활에서 얻는 지식, 경험, 진로 기회 등의 금전적 가치가 제시되지 않아 정확한 금액을 계산할 수 없어요. 두 선택을 같은 4년으로 맞춰 비교합니다.' }
       ]
@@ -42,6 +42,8 @@
   ];
 
   const labels = ['명시적 비용', '암묵적 비용', '기회비용'];
+  const costTones = ['rose', 'blue', 'green'];
+  const calculationOptions = [['known', '계산할 수 있어요'], ['unknown', '편익의 금액이 제시되지 않았어요']];
   const dailyIcons = {
     work: '<rect x="9" y="15" width="38" height="29" rx="5" fill="#d5e9de"/><path d="M21 15v-4h14v4M9 25c12 7 26 7 38 0M25 29h6v6h-6z"/>',
     movie: '<rect x="8" y="13" width="40" height="30" rx="4" fill="#f9e7db"/><path d="M19 13v30m18-30v30M8 23h11M8 33h11m18-10h11m-11 10h11m-23-11 8 6-8 6z"/>'
@@ -101,12 +103,22 @@
       <div class="tp-fields">${fields.map(([label, unit, expected], i) => {
         const value = entry.values[i] ?? '';
         const invalid = entry.checked?.[i] === false;
-        return `<label>${label}<span class="tp-field">
-          ${expected === 'unknown' ? `<select data-tp-field="${i}" required ${correct?'disabled':''} aria-invalid="${invalid}">
-             <option value="">선택하기</option><option value="known" ${value==='known'?'selected':''}>계산할 수 있어요</option>
-             <option value="unknown" ${value==='unknown'?'selected':''}>편익의 금액이 제시되지 않았어요</option></select>`
-          : `<input data-tp-field="${i}" type="text" maxlength="24" ${unit==='그릇'?'':'inputmode="numeric"'} autocomplete="off" required ${correct?'readonly':''} value="${esc(value)}" aria-invalid="${invalid}">${unit}`}
-          </span></label>`;
+        const tone = name === 'cost' ? costTones[i] : i === 0 ? 'blue' : 'rose';
+        if (expected === 'unknown') {
+          return `<fieldset class="tp-entry tp-calculation-options" data-practice-tone="${tone}">
+            <legend>${label}</legend>
+            ${calculationOptions.map(([key,text])=>`<label class="tp-radio">
+              <input data-tp-field="${i}" type="radio" name="${name}-${i}" value="${key}" required
+                ${value===key?'checked':''} ${correct?'disabled':''} aria-invalid="${invalid && value===key}">
+              <span>${text}</span>
+            </label>`).join('')}
+          </fieldset>`;
+        }
+        return `<label class="tp-entry" data-practice-tone="${tone}">${label}<span class="tp-field">
+          <input data-tp-field="${i}" type="text" maxlength="24" ${unit==='그릇'?'':'inputmode="numeric"'} autocomplete="off"
+            placeholder="${unit==='그릇'?'수량 입력':'금액 입력'}" required ${correct?'readonly':''} value="${esc(value)}" aria-invalid="${invalid}">
+          <span class="tp-unit">${unit}</span>
+        </span></label>`;
       }).join('')}</div>
       <div class="tp-actions">
         ${correct ? '' : '<button type="submit" class="tp-button tp-primary">답 확인</button>'}
@@ -123,11 +135,13 @@
       ${q.alternatives.map((alt, i) => {
         const selected = state.choice===i;
         const role = chosen ? (selected ? '선택한 대안' : '포기한 대안') : '';
-        return `<button type="button" data-tp-choice="${i}" data-board-anchor="alternative-${i}" aria-pressed="${selected}">
-          ${q.kind === 'daily' ? `<svg class="tp-icon" viewBox="0 0 56 56" aria-hidden="true">${dailyIcons[alt.icon]}</svg>` : pictogram(alt.icon)}
-          <span class="tp-alt-copy"><span class="tp-alt-head"><strong>${alt.name}</strong>${role ? `<small>${role}</small>` : ''}</span>
-          <span class="tp-alt-detail">${alt.detail}${alt.span ? ` · ${alt.span}` : ''}</span>
-          ${alt.ticks ? `<span class="tp-ticks">${alt.ticks.map(tick => `<span>${tick}</span>`).join('')}</span>` : ''}</span>
+        return `<button type="button" data-tp-choice="${i}" data-board-anchor="alternative-${i}" data-practice-tone="${alt.tone}" aria-pressed="${selected}">
+          <span class="tp-alt-check" aria-hidden="true">${selected?'✓':''}</span>
+          <span class="tp-alt-head">${q.kind === 'daily' ? `<svg class="tp-icon" viewBox="0 0 56 56" aria-hidden="true">${dailyIcons[alt.icon]}</svg>` : pictogram(alt.icon)}<strong>${alt.name}</strong></span>
+          <strong class="tp-alt-rate">${alt.rate}</strong>
+          <span class="tp-alt-detail">${alt.detail}</span>
+          ${alt.ticks ? `<span class="tp-ticks">${alt.ticks.map(tick => `<span>${tick}</span>`).join('')}</span>` : ''}
+          <small class="tp-alt-role">${role}</small>
         </button>`;
       }).join('')}
     </div>${q.kind==='timeline' && state.steps===3 ? `<div class="tp-totals">${q.alternatives.map(alt => `<p>${alt.total}</p>`).join('')}</div>` : ''}`;
@@ -161,15 +175,21 @@
     const alt = state.choice === null ? null : q.alternatives[state.choice];
     const checked = state.groups.cost?.checked;
     const canStudy = q.kind === 'timeline' && state.choice === 0 && (checked?.every(Boolean) && !teacher || state.steps === 3);
-    return `${alternatives(q,state)}
-      <p class="tp-note">어느 대안을 선택해도 좋아요. 비용 계산과 근거만 확인합니다.</p>
-      ${alt ? `<div class="tp-answer" data-board-anchor="answers">
+    return `<div class="tp-choice-layout">
+      <div class="tp-choice-source">${alternatives(q,state)}
+        <p class="tp-note">어느 대안을 선택해도 좋아요. 비용 계산과 근거만 확인합니다.</p>
+      </div>
+      <div class="tp-answer" data-board-anchor="answers">
+      ${alt ? `
         <h3 tabindex="-1" data-tp-calc>${alt.name}의 기회비용을 구해 보세요</h3>
         ${form('cost','선택한 대안의 비용',costFields(q,state), state, state.steps === 0 && (checked || teacher) ? '풀이 단계 열기' : '')}
-        ${state.steps ? `<div class="tp-solution"><ol>${alt.steps.slice(0,state.steps).map((step,i) => `<li tabindex="-1" data-board-anchor="step-${i}"><strong>${labels[i]}</strong><span>${step}</span></li>`).join('')}</ol>
+        ${state.steps ? `<div class="tp-solution"><ol>${alt.steps.slice(0,state.steps).map((step,i) => `<li tabindex="-1" data-practice-tone="${costTones[i]}" data-board-anchor="step-${i}"><strong>${labels[i]}</strong><span>${step}</span></li>`).join('')}</ol>
           ${state.steps<3 ? button(`${labels[state.steps]} 공개`,'reveal-cost') : `<p>${alt.note}</p>`}
         </div>` : ''}
-      </div>` : ''}${canStudy ? cumulative(q, state) : ''}`;
+        ${canStudy ? cumulative(q, state) : ''}
+      ` : '<h3>선택의 기회비용은?</h3><p class="tp-note">대안을 고르면 이곳에서 기회비용을 계산할 수 있어요.</p>'}
+      </div>
+    </div>`;
   }
 
   const money = amount => amount.toLocaleString('ko-KR') + '원';
@@ -223,13 +243,15 @@
 
   function frontierQuestion(q,state) {
     return `<div class="tp-frontier-layout ${state.graph?'tp-graph-open':''}">
-      ${state.graph ? graph(q,state) : ''}
-      <div class="tp-frontier-questions">
+      <div class="tp-frontier-source">
         <dl class="tp-budget" aria-label="생산 조건" data-board-anchor="production-conditions">
           <div><dt>생산 예산</dt><dd>${money(q.budget)}</dd></div>
-          <div><dt>${bowl('jajang')}짜장면 1그릇</dt><dd>${money(q.costX)}</dd></div>
-          <div><dt>${bowl('jjamppong')}짬뽕 1그릇</dt><dd>${money(q.costY)}</dd></div>
+          <div data-practice-tone="blue"><dt>${bowl('jajang')}짜장면 1그릇</dt><dd>${money(q.costX)}</dd></div>
+          <div data-practice-tone="rose"><dt>${bowl('jjamppong')}짬뽕 1그릇</dt><dd>${money(q.costY)}</dd></div>
         </dl>
+        ${state.graph ? graph(q,state) : ''}
+      </div>
+      <div class="tp-frontier-questions">
         ${!state.graph ? `<div data-board-anchor="maximum"><h3>한 메뉴만 만든다면 최대 몇 그릇일까요?</h3>
           ${form('maximum','최대 생산량',maxFields(q),state,'최대 생산량과 그래프 공개')}</div>`
           : `<div class="tp-max-result" data-board-anchor="maximum">짜장면만 ${money(q.budget)} ÷ ${money(q.costX)} = <b>${maxX(q)}그릇</b><br>짬뽕만 ${money(q.budget)} ÷ ${money(q.costY)} = <b>${maxY(q)}그릇</b></div>
@@ -248,7 +270,7 @@
 
   function render() {
     const q = questions[index], state = progress();
-    return `<section class="teacher-practice" data-practice-review aria-label="선생님 제공 연습문제">
+    return `<section class="teacher-practice" aria-label="선생님 제공 연습문제">
       <nav class="tp-nav" aria-label="문항 선택">${questions.map((item,i)=>`<button type="button" data-tp-index="${i}" ${i===index?'aria-current="step"':''}><span>${i+1}.</span> ${item.title}</button>`).join('')}</nav>
       <article class="tp-sheet" data-board-screen="${q.id}" data-tp-id="${q.id}">
         <header data-board-anchor="prompt">
@@ -305,7 +327,7 @@
     else if (formNode && target.matches('[data-tp-field]')) {
       const entry = group(progress(),formNode.dataset.tpForm);
       entry.values[Number(target.dataset.tpField)] = target.value;
-      target.setAttribute('aria-invalid','false');
+      formNode.querySelectorAll(`[data-tp-field="${target.dataset.tpField}"]`).forEach(field=>field.setAttribute('aria-invalid','false'));
     }
   });
 

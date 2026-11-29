@@ -4,6 +4,7 @@
  const U=()=>window.GalpiLabUI;
  const won=n=>`${Math.round(n).toLocaleString('ko-KR')}원`;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const conceptTones={'명시적 비용':'rose','암묵적 비용':'blue','기회비용':'green','순편익':'lavender','합리적 선택':'lavender'};
  const step=(title,formula,why,equation)=>({title,formula,why,equation});
  const basic=[
   {topic:'명시적 비용',prompt:'영화를 선택할 때 실제로 지출하는 명시적 비용은 얼마일까요?',options:[8000,16000,24000,0],answerValue:8000,formula:['명시적 비용 = 선택을 위해 실제로 지출하는 금액'],explain:'영화표에 직접 지불하는 8,000원이 명시적 비용이에요. 다른 비용은 없어요.',steps:[step('실제로 나가는 돈을 찾아요','명시적 비용 = 실제 지출액','아르바이트 수입은 받지 못하는 돈이고, 영화표 값은 실제로 내는 돈이에요. 지금은 실제 지출만 묻고 있어요.','영화표 값 8,000원 = 명시적 비용 8,000원')]},
@@ -21,7 +22,7 @@
  function createState(){return {mode:'basic',positions:{basic:0,applied:0},answers:{basic:Array(4).fill(null),applied:Array(4).fill(null)},checked:{basic:Array(4).fill(false),applied:Array(4).fill(false)},bridgeSeen:false};}
  function art(name){return window.GalpiLearningArt.scene(name).replace('class="learning-scene-art hl-icon"','class="cost-lesson-art"');}
  function guide(q){return `<ol class="cost-guide-steps">${q.steps.map(s=>`<li><h4>${s.title}</h4><p class="cost-guide-formula">${s.formula}</p><p>${s.why}</p><p class="cost-guide-calculation">${s.equation}</p></li>`).join('')}</ol>`;}
- function formulas(q){return `<section class="cost-formulas" aria-label="${q.type==='sunk'?'판단 기준':'기본 공식'}"><h4>${q.type==='sunk'?'판단 기준':'이번 단계의 기본 공식'}</h4>${q.formula.map(t=>`<p>${t}</p>`).join('')}</section>`;}
+ function formulas(q){return `<section class="cost-formulas" aria-label="${q.type==='sunk'?'판단 기준':'기본 공식'}"><h4>${q.type==='sunk'?'판단 기준':'이번 단계의 기본 공식'}</h4>${q.formula.map(t=>`<p data-practice-tone="${conceptTones[t.split(' = ')[0]]||conceptTones[q.topic]||'green'}">${t}</p>`).join('')}</section>`;}
  function conditions(rows){return rows?.length?`<dl class="cost-conditions">${rows.map(([label,value])=>`<div><dt>${label}</dt><dd>${typeof value==='number'?won(value):value}</dd></div>`).join('')}</dl>`:'';}
  function implicitWalkthrough(){
   const questions=[
@@ -60,8 +61,8 @@
    <button type="button" class="btn primary" data-action="costPriceReady">${where==='quiz'?'문제 풀기':'응용 예제로'} →</button>
   </section>`;
  }
- function exampleAlternative({name,role,illustration,rows,active}){
-  return `<section class="cost-alternative${active?' is-relevant':''}">
+ function exampleAlternative({name,role,illustration,rows,active,tone}){
+  return `<section class="cost-alternative${active?' is-relevant':''}" data-practice-tone="${tone}">
    <div class="cost-alternative-heading">${illustration}<div>${role?`<span class="cost-choice-role">${role}</span>`:''}<h4>${name}</h4></div></div>
    <dl>${rows.map(([label,value])=>`<div><dt>${label}</dt><dd>${won(value)}</dd></div>`).join('')}</dl>
   </section>`;
@@ -76,7 +77,7 @@
   return `<section class="cost-reference" aria-label="예제에서 주어진 자료">
    <h3>비교할 대안</h3>
    <p class="cost-time">${basicMode?'토요일 오후 2시간 · 두 활동 중 하나만 선택 · 추가 비용 없음':'두 메뉴 중 하나만 선택 · 편익은 만족이나 이익을 금액으로 평가한 값'}</p>
-   <div class="cost-alternatives">${examples.map(([name,illustration,rows],j)=>exampleAlternative({name,illustration,rows,role:roles[j],active:active.includes(j)})).join('')}</div>
+   <div class="cost-alternatives">${examples.map(([name,illustration,rows],j)=>exampleAlternative({name,illustration,rows,role:roles[j],active:active.includes(j),tone:j===0?'rose':'blue'})).join('')}</div>
    ${qConditions(mode,i)}
   </section>`;
  }
@@ -109,8 +110,8 @@
   const modes=`<nav class="cost-example-modes" aria-label="예제 선택"><button type="button" data-action="costMode" data-mode="basic" aria-pressed="${mode==='basic'}">01 기본 · 영화와 아르바이트</button><button type="button" data-action="costMode" data-mode="applied" aria-pressed="${mode==='applied'}">02 응용 · 떡볶이와 김밥</button></nav>`;
   if(mode==='applied'&&!m.bridgeSeen)return modes+bridge();
   return `${modes}<article class="cost-lesson-sheet">
-   <nav class="cost-lesson-steps" aria-label="예제의 네 단계">${list.map((x,j)=>`<button type="button" data-action="costStep" data-i="${j}" aria-current="${j===i?'step':'false'}"><span>${j+1}</span>${x.topic}</button>`).join('')}</nav>
    <header class="cost-lesson-heading"><h2>${mode==='basic'?'영화를 선택하면 무엇을 포기할까요?':'포기한 메뉴에도 가격이 있다면?'}</h2>${mode==='applied'?'<p class="cost-source">미래엔 『통합사회2』 75쪽</p>':''}</header>
+   <nav class="cost-lesson-steps" aria-label="예제의 네 단계">${list.map((x,j)=>`<button type="button" data-action="costStep" data-i="${j}" data-practice-tone="${conceptTones[x.topic]}" aria-current="${j===i?'step':'false'}"><span>${j+1}</span>${x.topic}</button>`).join('')}</nav>
    <div class="cost-lesson-layout">${reference(mode,i)}<section class="cost-lesson-work" aria-labelledby="cost-lesson-question">
    <h3 id="cost-lesson-question" tabindex="-1">${q.prompt}</h3>${lessonCue(mode,i)}<div class="cost-lesson-choices" role="group" aria-label="답 선택">${q.options.map((value,j)=>U().choice({text:typeof value==='number'?won(value):value,index:j,selected:selected===j,checked,correct:value===q.answerValue,attributes:`data-action="costAnswer" data-i="${j}"`})).join('')}</div>${checked?`<section class="cost-lesson-feedback ${correct?'is-success':'is-incorrect'}" role="status"><strong>${correct?'✓ 정답이에요':'! 정답과 이유를 확인해요'}</strong><p>${q.explain}</p>${lessonCalculation(mode,i)}${formulas(q)}</section><details class="learning-explanation"><summary>풀이 힌트 자세히 보기</summary><div>${guide(q)}</div></details>`:`<button type="button" class="btn primary" data-action="costCheck" ${selected===null?'disabled':''}>정답 확인</button>`}<div class="cost-lesson-actions"><button type="button" class="btn" data-action="costPrev" ${i===0?'disabled':''}>← 이전 단계</button>${checked?'<button type="button" class="cost-text-action" data-action="costRetry">다시 풀기</button>':''}${checked?`<button type="button" class="btn primary" data-action="costNext">${i<3?'다음 단계 →':mode==='basic'?'응용 예제로 →':'문제 연습으로 →'}</button>`:''}</div>${mode==='basic'&&m.checked.basic.every(Boolean)?`<p class="cost-completion">확인한 흐름: 명시적 비용 8,000원 + 암묵적 비용 16,000원 = 기회비용 24,000원<br>편익 30,000원 − 기회비용 24,000원 = 순편익 6,000원</p>`:''}${mode==='applied'&&i===3&&checked?'<p class="cost-source">교과서 사례 계산 결과: 떡볶이 기회비용 7,500원·순편익 1,500원 / 김밥 기회비용 8,500원·순편익 −1,500원</p>':''}</section></div></article>`;
  }
