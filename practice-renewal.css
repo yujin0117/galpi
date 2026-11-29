@@ -43,14 +43,14 @@
 #content [data-practice-tone="green"] { --practice-tint: var(--practice-sage); --practice-accent: var(--practice-green); }
 
 #content .learning-cost > .learning-header,
-#content .learning-v2:has(.ep-question) > .learning-header {
+#content .learning-v2:not(:where(.learning-cost)):has(.ep-question) > .learning-header {
   display: block;
   min-height: 0;
   margin-block: 0 5px;
   padding-block: 2px 6px;
 }
 #content .learning-cost > .learning-header :is(.learning-illustration, .learning-goal),
-#content .learning-v2:has(.ep-question) > .learning-header :is(.learning-illustration, .learning-goal) { display: none; }
+#content .learning-v2:not(:where(.learning-cost)):has(.ep-question) > .learning-header :is(.learning-illustration, .learning-goal) { display: none; }
 #content .learning-cost > .learning-header h1 { font-size: 25px; font-weight: 700; line-height: 1.32; margin-block: 2px; }
 #content .learning-cost .chapter-header { margin-block: 0 5px; padding-block: 0; border-bottom: 0; }
 #content .learning-cost .learning-nav-wrap { margin-bottom: 12px; }

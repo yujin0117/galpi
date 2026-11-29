@@ -1,22 +1,3 @@
-#content .learning-cost:has(.teacher-practice) .learning-header {
-  display: block;
-  min-height: 0;
-  padding: 2px 0 4px;
-  margin-bottom: 4px;
-}
-#content .learning-cost:has(.teacher-practice) :is(.learning-nav-wrap, .module-tabs) { margin-bottom: 5px; }
-#content .learning-cost:has(.teacher-practice) .module-tabs > button { min-height: 44px; padding-block: 5px; }
-#content .learning-cost:has(.teacher-practice) .learning-header h1 {
-  font-size: clamp(21px, 2.15vw, 30px);
-  margin-block: 2px;
-}
-#content .learning-cost:has(.teacher-practice) .learning-header > :is(svg, .learning-illustration),
-#content .learning-cost:has(.teacher-practice) .learning-goal {
-  display: none;
-}
-#content .learning-cost:has(.teacher-practice) .ep-mode-nav {
-  margin-bottom: 8px;
-}
 #content .learning-cost .ep-mode-nav {
   flex-wrap: wrap;
   gap: 0 clamp(8px, 2.2vw, 24px);
