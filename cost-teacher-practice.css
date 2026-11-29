@@ -4,17 +4,6 @@
   padding: 2px 0 4px;
   margin-bottom: 4px;
 }
-#content .learning-cost:has(.teacher-practice) .chapter-header {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 16px;
-  padding-bottom: 3px;
-  margin-bottom: 3px;
-  border-bottom: 0;
-}
-#content .learning-cost:has(.teacher-practice) .chapter-context { margin: 0; }
-#content .learning-cost:has(.teacher-practice) .chapter-detail { display: flex; gap: 8px; }
 #content .learning-cost:has(.teacher-practice) :is(.learning-nav-wrap, .module-tabs) { margin-bottom: 5px; }
 #content .learning-cost:has(.teacher-practice) .module-tabs > button { min-height: 44px; padding-block: 5px; }
 #content .learning-cost:has(.teacher-practice) .learning-header h1 {

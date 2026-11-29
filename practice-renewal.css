@@ -52,7 +52,7 @@
 #content .learning-cost > .learning-header :is(.learning-illustration, .learning-goal),
 #content .learning-v2:has(.ep-question) > .learning-header :is(.learning-illustration, .learning-goal) { display: none; }
 #content .learning-cost > .learning-header h1 { font-size: 25px; font-weight: 700; line-height: 1.32; margin-block: 2px; }
-#content .learning-cost .chapter-header { margin-block: 0 5px; padding: 0; border: 0; }
+#content .learning-cost .chapter-header { margin-block: 0 5px; padding-block: 0; border-bottom: 0; }
 #content .learning-cost .learning-nav-wrap { margin-bottom: 12px; }
 #content .learning-cost .module-tabs { gap: 6px; }
 #content .learning-cost .module-tabs > button {

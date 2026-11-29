@@ -256,16 +256,19 @@
           ${form('maximum','최대 생산량',maxFields(q),state,'최대 생산량과 그래프 공개')}</div>`
           : `<div class="tp-max-result" data-board-anchor="maximum">짜장면만 ${money(q.budget)} ÷ ${money(q.costX)} = <b>${maxX(q)}그릇</b><br>짬뽕만 ${money(q.budget)} ÷ ${money(q.costY)} = <b>${maxY(q)}그릇</b></div>
           <div data-board-anchor="relative"><h3>다른 메뉴를 몇 그릇 포기할까요?</h3>
-            ${form('relative','상대적 기회비용',opportunityFields(q),state,!state.solution && (state.groups.relative?.checked || teacher) ? '정답과 해설 공개' : '')}
+            <p class="tp-note">더 만들 메뉴 1그릇의 생산비를 포기할 메뉴 1그릇의 생산비로 나눠 보세요. 숫자만 입력하고, 분수나 소수도 사용할 수 있어요.</p>
+            ${form('relative','상대적 기회비용',opportunityFields(q),state,state.solution ? '' : teacher ? '정답과 해설 공개' : '풀이 보기')}
           </div>`}
+        ${state.solution ? `<div class="tp-solution" data-board-anchor="relative-solution">
+          <h3 tabindex="-1">같은 예산에서 바꿔 만들 수 있는 양</h3>
+          <p>짬뽕 1그릇을 더 만들면 <b>${money(q.costY)} ÷ ${money(q.costX)} = 짜장면 ${q.costY/q.costX}그릇</b>을 포기해요.</p>
+          <p>짜장면 1그릇을 더 만들면 <b>${money(q.costX)} ÷ ${money(q.costY)} = 짬뽕 ${q.costX/q.costY}그릇</b>을 포기해요. 입력칸에는 0.5 또는 1/2를 적으면 돼요.</p>
+          <p>가로축이 짜장면(x), 세로축이 짬뽕(y)일 때 예산을 모두 쓰는 조합은 x + 2y = 10 위에 있어요. 기울기는 −1/2이며, 생산비가 일정하므로 직선이에요.</p>
+          <p>짬뽕 반 그릇은 같은 생산비로 바꿀 수 있는 양을 표현한 값이에요.</p>
+          <a href="#trade">비교우위와 무역에서 기회비용이 어떻게 활용되는지 알아보기 → 무역의 갈피</a>
+        </div>` : ''}
       </div>
-    </div>${state.solution ? `<div class="tp-solution" data-board-anchor="relative-solution">
-      <h3 tabindex="-1">같은 예산에서 바꿔 만들 수 있는 양</h3><p><b>짜장면 2그릇의 생산비 = 짬뽕 1그릇의 생산비</b></p>
-      <p>짬뽕 1그릇의 기회비용은 <b>짜장면 2그릇</b>, 짜장면 1그릇의 기회비용은 <b>짬뽕 1/2그릇</b>이에요.</p>
-      <p>예산을 모두 쓰는 조합은 x + 2y = 10 위에 있어요. 기울기는 −1/2이며, 생산비가 일정하므로 직선이에요.</p>
-      <p>실제로는 그릇 단위로 만들어요. 1/2그릇은 단위당 상대적 기회비용이며, 이처럼 비용을 포기하는 재화의 양으로도 나타낼 수 있어요.</p>
-      <a href="#trade">비교우위와 무역에서 기회비용이 어떻게 활용되는지 알아보기 → 무역의 갈피</a>
-    </div>` : ''}`;
+    </div>`;
   }
 
   function render() {
