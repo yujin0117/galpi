@@ -1,17 +1,162 @@
-/* Learning styles: neutral surfaces, semantic palette and preserved illustration/chart colors. */
-.tg-progress{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 24px;flex-wrap:wrap;color:var(--learning-ink);font-size:14px}
-.tg-progress li{display:flex;align-items:center;gap:6px}
-.tg-progress li[aria-current]{color:var(--learning-brand);font-weight:700}
-.tg-progress li>span{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--learning-line);border-radius:50%;font-size:12px}
-.tg-progress li[aria-current]>span{background:var(--learning-brand);color:var(--learning-surface);border-color:var(--learning-brand)}
-.tg-impact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tg-impact-cards>div{background:var(--learning-subtle);padding:16px;border-radius:8px}
-.tg-detail-links a{display:block;margin:14px 0}
-.tg-presets-note{font-size:14px;border-left:3px solid var(--learning-brand);padding-left:14px}
-@media(max-width:900px){
-.tg-impact-cards{grid-template-columns:1fr}
+/* Tokens and reading layout for the existing trade module. */
+#content .trade[data-trade-renewal] {
+  --tr-ink: #18231f;
+  --tr-muted: #45554d;
+  --tr-canvas: #f8faf9;
+  --tr-line: #dce3df;
+  --tr-green: #00462a;
+  --tr-blue: #dfe9f5;
+  --tr-blue-ink: #31577a;
+  --tr-lavender: #eae4f3;
+  --tr-lavender-ink: #63517f;
+  --tr-yellow: #f3e4bf;
+  --tr-yellow-ink: #77551f;
+  --tr-sage: #dce9e2;
+  --tr-rose: #f2e0db;
+  --tr-rose-ink: #914853;
+  --tr-prose: 17px;
+  --tr-weight: 400;
+  --tr-padding: clamp(20px, 2.35vw, 38px);
+  --tr-gap: clamp(20px, 2.7vw, 42px);
+  color: var(--tr-ink);
+  color-scheme: light;
 }
-@media(max-width:650px){
-.tg-progress{font-size:13px;gap:8px 12px}
+#content .trade.learning-v2[data-trade-renewal] #tl-panel {
+  background: var(--tr-canvas);
+  border: 0;
+  padding: 0;
 }
-#content:has(.trade):focus{outline:none}
+.trade[data-trade-renewal] .tr-lesson,
+#content .trade[data-trade-renewal] .tr-question {
+  padding: var(--tr-padding);
+  background: #fff;
+  border: 1px solid var(--tr-line);
+  border-radius: 16px;
+  color: var(--tr-ink);
+  font-size: var(--tr-prose);
+  font-weight: var(--tr-weight);
+  line-height: 1.65;
+}
+#content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) :is(p,li,td,th,h2,h3,h4) {
+  color: var(--tr-ink);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+#content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) :is(p,li) {
+  font-weight: var(--tr-weight);
+}
+#content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) strong { font-weight: 600; }
+#content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) :is(h2,h3,h4) { margin: 0 0 .4em; }
+#content .trade[data-trade-renewal] .tr-lesson h2 {
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+#content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) h3 { font-size: 1.22em; font-weight: 600; line-height: 1.36; }
+#content .trade[data-trade-renewal] .tr-lesson h4 { font-size: 1.05em; font-weight: 600; }
+#content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) p { margin: 0 0 .7em; }
+.trade[data-trade-renewal] .tr-heading { margin-bottom: 20px; }
+.trade[data-trade-renewal] .tr-heading p { max-width: 75ch; }
+.trade[data-trade-renewal] .tr-small-break { display: none; }
+.trade[data-trade-renewal] .tr-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--tr-gap); align-items: start; }
+.trade[data-trade-renewal] .tr-spaced { margin-top: 24px; }
+#content .trade[data-trade-renewal] .tr-subsection { margin-top: 20px; }
+#content .trade[data-trade-renewal] :is(.tr-note,.tr-conditions) { color: var(--tr-muted); }
+#content .trade[data-trade-renewal] .tr-note { font-size: .87em; line-height: 1.55; }
+.trade[data-trade-renewal] .tr-control,
+#content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) .btn {
+  min-height: 44px;
+  border: 1px solid var(--tr-line);
+  border-radius: 9px;
+  padding: 7px 13px;
+  font-family: inherit;
+  font-size: .9em;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.trade[data-trade-renewal] .tr-control { background: #fff; color: var(--tr-ink); font-family: inherit; font-size: .9em; font-weight: 500; line-height: 1.35; }
+#content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) .btn { border-color: var(--tr-green); background: var(--tr-green); color: white; font-weight: 500; }
+#content .trade[data-trade-renewal] .tr-question .btn:disabled { border-color: var(--tr-line); background: #e7ece9; color: var(--tr-muted); cursor: default; opacity: 1; }
+.trade[data-trade-renewal] .tr-control:is([aria-pressed=true],[aria-current]) { color: var(--tr-green); background: #e8f1eb; border-color: #6d9680; }
+.trade[data-trade-renewal] .tr-control:hover { border-color: #6d9680; }
+.trade[data-trade-renewal] .tr-control:focus-visible,
+.trade[data-trade-renewal] summary:focus-visible { outline: 2px solid var(--tr-yellow-ink); outline-offset: 2px; }
+.trade[data-trade-renewal] .tr-scene-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 20px; }
+.trade[data-trade-renewal] .tr-scene-nav .tr-control { border-radius: 100px; padding-inline: 16px; }
+.trade[data-trade-renewal] .tr-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--tr-line); }
+.trade[data-trade-renewal] .tr-pager button:last-child { background: var(--tr-green); color: white; border-color: var(--tr-green); }
+.trade[data-trade-renewal] .tr-view-tools { height: 0; }
+.trade[data-trade-renewal] .tr-display-tools,
+.trade[data-trade-renewal] .tr-mobile-board { display: none; }
+
+@media (max-width: 680px) {
+  #content .trade[data-trade-renewal] { --tr-prose: 16px; --tr-padding: 16px; --tr-gap: 20px; }
+  #content .trade[data-trade-renewal] :is(.tr-lesson,.tr-question) { line-height: 1.68; }
+  #content .trade[data-trade-renewal] .tr-lesson h2 { font-size: 24px; }
+  .trade[data-trade-renewal] .tr-small-break { display: block; }
+  .trade[data-trade-renewal] .tr-grid { grid-template-columns: minmax(0,1fr); }
+  .trade[data-trade-renewal] .tr-spaced { margin-top: 18px; }
+  .trade[data-trade-renewal] .tr-scene-nav { gap: 6px; margin-bottom: 14px; }
+  .trade[data-trade-renewal] .tr-scene-nav .tr-control { padding-inline: 12px; }
+  .trade[data-trade-renewal] .tr-view-tools { height: auto; margin: 5px 0 10px; }
+  .trade[data-trade-renewal] .tr-view-tools {
+    border: 1px solid var(--tr-line);
+    border-radius: 8px;
+    width: fit-content;
+    background: white;
+  }
+  #content .trade[data-trade-renewal] .tr-display-tools {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .trade[data-trade-renewal] .tr-display-tools > summary { display: list-item; min-height: 44px; padding: 10px 13px; cursor: pointer; font-size: 14px; }
+  .trade[data-trade-renewal] .tr-view-tools .tr-tool-actions { display: none; }
+  .trade[data-trade-renewal] .tr-display-tools[open] + .tr-tool-actions { display: flex; gap: 7px; padding: 0 8px 8px; }
+  .trade[data-trade-renewal] .tr-mobile-board { display: block; }
+  .trade[data-trade-renewal] .tr-view-tools .classroom-view-control { position: static; box-shadow: none; font-weight: 500; }
+  body:has(.trade[data-trade-renewal]) :is(.page-top,.galpi-board [data-board-action=open]) { display: none; }
+}
+@media (max-width: 900px) {
+  #content .trade[data-trade-renewal] .tl-tabs {
+    display: flex;
+    position: relative;
+    overflow-x: auto;
+    grid-template-columns: none;
+    gap: 7px;
+    margin-bottom: 9px;
+    padding: 2px 1px 5px;
+    scrollbar-width: thin;
+  }
+  #content .trade[data-trade-renewal] .tl-tabs [role=tab] {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 5px 9px;
+    flex-direction: row;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  #content .trade[data-trade-renewal] .tl-tabs .lab-tab-number {
+    min-width: 1.65em;
+    width: 1.65em;
+    height: 1.65em;
+  }
+  #content .trade[data-trade-renewal] .tl-tabs .lab-tab-copy strong { white-space: nowrap; font-weight: 600; }
+  #content .trade[data-trade-renewal] .tl-tabs :is(small,.lab-current) { display: none; }
+  #content .trade[data-trade-renewal] .lab-location { display: none; }
+}
+[data-classroom-view] #content .trade[data-trade-renewal] {
+  --tr-prose: var(--classroom-body);
+  --tr-weight: 500;
+  --tr-padding: clamp(17px, 2vw, 29px);
+}
+[data-classroom-view] #content .trade[data-trade-renewal] .tr-lesson h2 { font-size: var(--classroom-heading); }
+[data-classroom-view] #content .trade[data-trade-renewal] .tr-heading { margin-bottom: 14px; }
+[data-classroom-view] #content .trade[data-trade-renewal] .tr-heading p { max-width: 88ch; }
+@media (min-width:681px) {
+  [data-classroom-view] #content .trade[data-trade-renewal] :is(.lab-location,.learning-header) { display: none; }
+}
