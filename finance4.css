@@ -22,7 +22,7 @@
 #content .finance[data-unit] .fl-key-concept{background:var(--lav);color:#493761;padding:14px;border-radius:8px}
 #content .finance[data-unit] .fl-plan-copy{background:var(--gold);padding:16px}
 #content .finance[data-unit] .fl-quiz-intro,.finance .fq{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,32px)}
-#content .finance[data-unit] .fl-question-index{display:flex;flex-wrap:nowrap;overflow:auto;margin:12px 0}
+#content .finance[data-unit] .fl-question-index{display:flex;flex-wrap:wrap;margin:12px 0}
 #content .finance[data-unit] .fl-question-index button{flex:0 0 44px;min-height:44px;font-weight:500}
 .finance .fq header{display:flex;gap:12px;align-items:center;margin-bottom:18px;color:#45554d;font-size:15px}
 .finance .fq header strong{background:var(--lav);color:#55436e;border-radius:6px;padding:5px 9px;font-weight:600}
@@ -45,25 +45,17 @@
 .finance .fq-review strong{display:block;margin-bottom:5px;font-weight:600;color:#31577a}
 .finance .fq-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 #content .finance .fq .btn{font-weight:500;min-height:44px;padding:8px 12px}
-.finance .fq-tools :is(details,[data-fin-pen]){display:none}
 [data-classroom-view] #content .finance[data-unit]{--copy:var(--classroom-body,21px)}
 [data-classroom-view] #content .finance[data-unit] #fn-panel .fq p{font-weight:500}
 [data-classroom-view] #content .finance[data-unit] .fq .learning-choice{min-height:52px}
 [data-classroom-view] #content .finance[data-unit] .fq h2{font-size:1.18em}
 @media(max-width:900px){
- #content .finance[data-unit] .fn-tabs{display:flex;overflow:auto;gap:6px;flex-wrap:nowrap}
- #content .finance[data-unit] .fn-tabs button{flex:0 0 auto;width:auto;white-space:nowrap;flex-direction:row;min-height:46px;padding:6px 10px}
+ #content .finance[data-unit] .fn-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
+ #content .finance[data-unit] .fn-tabs button{display:flex;width:100%;min-width:0;white-space:normal;word-break:keep-all;flex-direction:row;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:6px 3px;font-size:13px;line-height:1.4}
  #content .finance[data-unit] .fn-tabs :is(small,.lab-current){display:none}
  .finance .fq-grid{grid-template-columns:100%}
 }
 @media(max-width:767px){
- .finance .fq-tools details{display:block}
- .finance .fq-tools summary{cursor:pointer;padding:10px 0;font-size:14px}
- .finance .fq-tools>div{display:none}
- .finance .fq-tools details[open]+div{display:flex;gap:8px;margin-bottom:10px}
- .finance .fq-tools [data-fin-pen]{display:block}
- .finance .fq-tools .classroom-view-control{position:static}
- body:has(.finance[data-unit]) :is(.page-top,.galpi-board [data-board-action=open]){display:none}
  #content .finance .fq table{font-size:15px}
  #content .finance .fq :is(td,th){padding:9px 4px}
  #content .finance .fq .btn{flex:1;padding:7px 3px;font-size:14px;white-space:nowrap}
@@ -71,9 +63,13 @@
  #content .finance .fq{padding:14px 10px}
 }
 #content .finance[data-unit] .fq :is(td,th){font-size:inherit}
-#content .finance[data-unit] .fq-tools{height:auto;position:relative}
+@media(max-width:900px){
+ #content .finance[data-unit] .fn-tabs button:last-child{grid-column:1/-1}
+ #content .finance[data-unit] .fn-tabs .learning-step-number{flex:0 0 22px;width:22px;height:22px;font-size:11px}
+ #content .finance[data-unit] .fl-question-index{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+ #content .finance[data-unit] .fl-question-index button{min-width:0;padding:4px}
+}
 @media(max-width:767px){
- #content .finance[data-unit] .fq-tools details{display:block;margin:5px 0;width:fit-content}
- #content .finance[data-unit] .fq-tools summary{display:list-item;padding:10px;min-height:44px;cursor:pointer}
- #content .finance[data-unit] .fq-tools details[open]+div{display:flex}
+ #content .finance[data-unit]{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+ #content .finance[data-unit] :is(.fq-review,[data-fl=quiz-check]){scroll-margin-bottom:calc(142px + env(safe-area-inset-bottom))}
 }
