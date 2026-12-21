@@ -223,8 +223,8 @@
       "코로나19 대응",
     ],
     [
-      "2022.10.29 이태원 참사|2023 용인 반도체 국가산업단지 조성 계획 발표",
-      "2022.08 북한 비핵화를 위한 ‘담대한 구상’ 발표",
+      "2022.10.29 이태원 참사",
+      "",
       "2022.05.10 제20대 대통령 취임|2024.12.03 비상계엄 선포|2024.12.04 국회의 계엄 해제 요구 결의 후 계엄 해제|2024.12.14 국회의 대통령 탄핵소추안 가결|2025.04.04 헌법재판소의 탄핵 인용으로 대통령 파면",
     ],
   ];
@@ -249,7 +249,7 @@
     ["성장", "연평도", "4대강"],
     ["창조|세월호|국정화", "개성", "탄핵"],
     ["더불어", "판문점 선언|하노이", "코로나19"],
-    ["이태원|반도체", "담대한 구상", "제20대|비상계엄|국회|탄핵소추안|헌법재판소"],
+    ["이태원", "", "제20대|비상계엄|국회|탄핵소추안|헌법재판소"],
   ];
   let calls = [],
     scope,
@@ -377,9 +377,9 @@
     );
   }
   function controls() {
-    return `<div class=bar>${tab ? group(["핵심어", "주요 사건", "전체 백지"], level, "level") : ""}${topicFilters()}${tab ? `<select aria-label="정부 선택" data-filter="gov"><option value="-1">모든 정부</option>${names.map((x, i) => `<option value="${i}" ${i === gov ? "selected" : ""}>${x}</option>`).join("")}</select>${level < 2 ? `<label><input type=checkbox ${dates ? "checked" : ""} data-filter="dates"> 연도 표시</label>` : ""}` : `<label><input type=checkbox ${pics ? "checked" : ""} data-filter="pics"> 기록 사진 표시</label>`}</div>
-${tab ? `<div class=tools><div class=flex><strong>${["문장 속 핵심어를 채워 보세요.", "연표에 나온 사건명을 적어 보세요.", "기억나는 사건을 자유롭게 적어 보세요."][level]}</strong><small>${level === 2 ? "모범 연표로 직접 비교" : "Enter로 다음 칸 이동 · 정답 예시 기준 채점"}</small><span id=storage class=status>이 브라우저에 자동 저장</span></div><div class=flex>${btn("학생용 인쇄", () => paper(1))}${btn("정답지 인쇄", () => paper(2))}<small>A4 가로 · PDF 저장 가능</small>${btn("선택 범위 초기화", clearRange)}</div></div>` : ""}
-${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 복귀", () => go(backQ), true) : "") + names.map((n, i) => btn(`<span>${n}</span><small>${!tab || (dates && level !== 2) ? rows[i][1].slice(0, 4) : ""}</small>`, () => jump(i), i === activeGov).replace("<button", `<button data-gov="${i}"`)).join("") + "</div>" : ""}`;
+    return `<div class=bar>${tab ? group(["핵심어 복습", "사건명 복습", "전체 백지"], level, "level") : ""}${topicFilters()}${tab ? `<select aria-label="정부 선택" data-filter="gov"><option value="-1">모든 정부</option>${names.map((x, i) => `<option value="${i}" ${i === gov ? "selected" : ""}>${x}</option>`).join("")}</select>${level < 2 ? `<label><input type=checkbox ${dates ? "checked" : ""} data-filter="dates"> 연도 표시</label>` : ""}` : `<label><input type=checkbox ${pics ? "checked" : ""} data-filter="pics"> 기록 사진 표시</label>`}</div>
+${tab ? `<div class=studyline><small>${level === 2 ? "기억나는 내용을 쓰고 모범 연표와 비교해 보세요." : "사건의 흐름을 떠올리며 빈칸을 완성해 보세요."}</small><span id=storage>✓ 자동 저장</span><div>${btn("학습지 ▾", sheetOptions)}${btn("↻ 초기화", clearRange)}</div></div>` : ""}
+${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 복귀", () => go(backQ), true) : "") + names.map((n, i) => (i === 12 && area === 2 ? "" : btn(`<span>${n}</span><small>${!tab || (dates && level !== 2) ? rows[i][1].slice(0, 4) : ""}</small>`, () => jump(i), i === activeGov).replace("<button", `<button data-gov="${i}"`))).join("") + "</div>" : ""}`;
   }
   const photoAt = [
     "발췌 개헌",
@@ -396,6 +396,40 @@ ${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 �
       doc = sources.findIndex((x) => v.includes(x[1])),
       p = photoAt.findIndex((x) => v.includes(x)),
       html = t;
+    if (tab === 1 && level === 0) {
+      const prompts = {
+        "0_0_0": [
+          "{농지 개혁}은 유상 매수·유상 분배를 원칙으로 했다.",
+          "농지 개혁",
+        ],
+        "0_2_2": [
+          "3·15 부정 선거에 항의한 {4·19} 혁명으로 이승만 대통령이 하야했다.",
+          "4·19",
+        ],
+        "1_2_0": ["제2공화국은 {의원 내각제}를 채택했다.", "의원 내각제"],
+        "2_1_1": ["남북은 {7·4} 남북 공동 성명을 발표했다.", "7·4"],
+        "2_1_2": ["통일의 3대 원칙은 자주·{평화}·민족 대단결이다.", "평화"],
+        "4_0_0": ["저유가·저금리·저달러로 {3저} 호황을 맞았다.", "3저"],
+        "5_1_2": [
+          "남북은 화해·불가침·교류 협력을 담은 {남북 기본 합의서}를 채택했다.",
+          "남북 기본 합의서",
+        ],
+        "12_2_4": [
+          "{헌법재판소}가 탄핵을 인용해 대통령을 파면했다.",
+          "헌법재판소",
+        ],
+      };
+      const prompt = prompts[[i, j, k].join("_")];
+      if (prompt) {
+        if (a !== prompt[1]) id += "_v6";
+        t = prompt[0].replace(/[{}]/g, "");
+        a = prompt[1];
+      }
+    }
+    if (tab === 1 && level === 1 && i === 2 && j === 1 && k === 1) {
+      t = "남북이 통일의 3대 원칙을 밝힌 문서 · 7·4 남북 공동 성명";
+      a = "7·4 남북 공동 성명";
+    }
     if (tab === 1 && wrong && !wrong.includes(id)) return "";
     if (tab === 1 && level !== 2) {
       fields[id] = a;
@@ -416,7 +450,8 @@ ${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 �
       if (v.startsWith("1962~1971"))
         html += '<small class="plan-start">제1차는 군정기에 시작</small>';
       if (v.startsWith("2025.04.04"))
-        html += '<a class="plan-start" href="https://ccourt.go.kr/site/kor/ex/bbs/View.do?bcIdx=4253958&cbIdx=1106" target="_blank" rel="noopener">헌법재판소 결정 요지 ↗</a>';
+        html +=
+          '<a class="plan-start" href="https://ccourt.go.kr/site/kor/ex/bbs/View.do?bcIdx=4253958&cbIdx=1106" target="_blank" rel="noopener">헌법재판소 결정 요지 ↗</a>';
       if (pics && p >= 0) html += photoButton(photos[p]);
     }
     if (!y || (tab && !dates && level !== 2))
@@ -449,12 +484,15 @@ ${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 �
     return rows
       .map((r, i) => {
         if (tab && gov >= 0 && i !== gov) return "";
-        let body = cols()
-          .map((j) => lane(i, j))
-          .join("");
+        if (i === 12 && area === 2)
+          return gov === 12 && tab
+            ? '<p class="sub">선택한 정부에 이 영역의 수록 내용이 없습니다.</p>'
+            : "";
+        let visibleCols = cols().filter((j) => i !== 12 || j !== 1);
+        let body = visibleCols.map((j) => lane(i, j)).join("");
         return !body
           ? ""
-          : `<section id=g${i} class="era" style="--n:${cols().length}"><div class=head>${!tab || (dates && level !== 2) ? `<span class=year aria-label="${r[1]}">${r[1].replace("–", "<i aria-hidden=true></i>")}</span>` : ""}<h2>${r[0]}</h2>${tab ? "" : "<small>" + summaries[i] + "</small>"}</div><div class=grid>${body}</div></section>`;
+          : `<section id=g${i} class="era" style="--n:${visibleCols.length}"><div class=head>${!tab || (dates && level !== 2) ? `<span class=year aria-label="${r[1]}">${r[1].replace("–", "<i aria-hidden=true></i>")}</span>` : ""}<h2>${r[0]}</h2>${tab ? "" : "<small>" + summaries[i] + "</small>"}</div><div class=grid>${body}</div></section>`;
       })
       .join("");
   }
@@ -541,6 +579,18 @@ ${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 �
       save();
       render();
     }
+  }
+  function sheetOptions() {
+    const d = $("#docDialog");
+    d.innerHTML = `<button data-close style="float:right">닫기 ×</button><h2>학습지</h2><p>선택한 범위를 A4 가로로 출력하거나 PDF로 저장할 수 있어요.</p><div class="flex"><button data-sheet="1" class="primary">학생용 빈칸 학습지</button><button data-sheet="2">교사용 정답지</button></div>`;
+    d.querySelectorAll("[data-sheet]").forEach(
+      (button) =>
+        (button.onclick = () => {
+          d.close();
+          paper(Number(button.dataset.sheet));
+        }),
+    );
+    d.showModal();
   }
   function paper(n) {
     const y = scrollY;
@@ -688,7 +738,7 @@ ${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 �
       .join("")}
 ${
   done
-    ? `<div class=note><b>${p === q[4] ? "정답입니다" : "다시 살펴보세요"} · 정답 ${q[4] + 1}번</b><p>${q[5]}</p>${q===exams[1]?'<p><a class="sub" href="https://theme.archives.go.kr/next/govpo/detail.do?policySeq=610" target="_blank" rel="noopener">국가기록원 · 개성 공단 추진 과정 ↗</a></p>':""}${btn(
+    ? `<div class=note><b>${p === q[4] ? "정답입니다" : "다시 살펴보세요"} · 정답 ${q[4] + 1}번</b><p>${q[5]}</p>${q === exams[1] ? '<p><a class="sub" href="https://theme.archives.go.kr/next/govpo/detail.do?policySeq=610" target="_blank" rel="noopener">국가기록원 · 개성 공단 추진 과정 ↗</a></p>' : ""}${btn(
         "관련 연표 보기",
         () => {
           backQ = tab;
@@ -812,7 +862,7 @@ ${
       .getElementById("modern-panel")
       .attachShadow({ mode: "open" });
     scope.innerHTML =
-      '<link rel="stylesheet" href="modern-history.css?v=4">' +
+      '<link rel="stylesheet" href="modern-history.css?v=6">' +
       "<main><div class=hero><small>한국사 2　 /　 현대사　 <b>1948 – 2025</b></small><h1>대한민국, <span>시대를 잇다</span></h1><p>정부별로 정치와 경제, 남북 관계의 변화를 비교해 보세요.</p></div><nav></nav><div id=content></div></main><dialog id=docDialog></dialog>\n";
     $(".hero").insertAdjacentHTML(
       "beforeend",
