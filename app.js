@@ -31,18 +31,18 @@ const courses = {
   ],
   history: [
     ['대한민국 경제 변화 연구소','사진·통계·사료로 탐구하는 한국 경제사','historyLab'],
-    ['한반도 평화 연대기','남북 관계와 통일 정책','soon']
+    ['대한민국, 시대를 잇다','학습 활동 · 현대사 연표와 백지 연표, 연습·기출 문제','modern']
   ]
 };
 function setNav(which){document.querySelectorAll('.topnav [data-nav]').forEach(el=>{el.classList.toggle('nav-active',el.dataset.nav===which);});}
 function courseCard(which){
   const social=which==='social';const arr=courses[which];
-  return `<article class="subject-card ${social?'':'history'}"><div class="subject-card-head"><div><h3>${social?'통합사회2':'한국사2'}</h3><p>${social?'Ⅲ. 시장경제와 지속가능발전':'대한민국의 발전 · 오늘날의 대한민국'}</p></div><span class="subject-label" aria-hidden="true">${social?'◈':'⌑'}</span></div><div class="module-list">${arr.map(([n,desc,status])=>`<div class="module-row"><div><strong>${n}</strong><small>${desc}</small></div>${['ready','capitalism','ripple','finance','trade','historyLab'].includes(status)?`<button type="button" data-action="${({capitalism:'openCapitalism',ripple:'openRipple',finance:'openFinance',trade:'openTrade',historyLab:'openHistory'})[status]||'openModule'}">시작하기 →</button>`:`<span class="soon" aria-label="추후 추가 예정">준비 중</span>`}</div>`).join('')}</div></article>`;
+  return `<article class="subject-card ${social?'':'history'}"><div class="subject-card-head"><div><h3>${social?'통합사회2':'한국사2'}</h3><p>${social?'Ⅲ. 시장경제와 지속가능발전':'대한민국의 발전 · 오늘날의 대한민국'}</p></div><span class="subject-label" aria-hidden="true">${social?'◈':'⌑'}</span></div><div class="module-list">${arr.map(([n,desc,status])=>`<div class="module-row"><div><strong>${n}</strong><small>${desc}</small></div>${['ready','capitalism','ripple','finance','trade','modern','historyLab'].includes(status)?`<button type="button" data-action="${({capitalism:'openCapitalism',ripple:'openRipple',finance:'openFinance',trade:'openTrade',modern:'openModern',historyLab:'openHistory'})[status]||'openModule'}">시작하기 →</button>`:`<span class="soon" aria-label="추후 추가 예정">준비 중</span>`}</div>`).join('')}</div></article>`;
 }
 function renderHome(){
   setNav(state.filter==='all'?'home':state.filter);
   const isAll=state.filter==='all';
-  root.innerHTML=`${isAll?window.GalpiBanner.render():window.GalpiBanner.subject(state.filter)}${isAll?'<div class="home-section-head"><h2>학습 콘텐츠</h2><small>하나씩 펼쳐 보는 개념의 갈피</small></div>':''}<section class="subject-grid" aria-label="과목별 학습 콘텐츠">${isAll||state.filter==='social'?courseCard('social'):''}${isAll||state.filter==='history'?courseCard('history'):''}</section><aside class="note-panel"><strong>여섯 가지 학습 갈피를 펼쳐 보세요.</strong> 통합사회2의 다섯 콘텐츠와 한국사2 ‘대한민국 경제 변화 연구소’를 이용할 수 있습니다. 한국사에서는 네 주제를 사진·통계·사료로 살펴볼 수 있습니다.</aside>`;
+  root.innerHTML=`${isAll?window.GalpiBanner.render():window.GalpiBanner.subject(state.filter)}${isAll?'<div class="home-section-head"><h2>학습 콘텐츠</h2><small>하나씩 펼쳐 보는 개념의 갈피</small></div>':''}<section class="subject-grid" aria-label="과목별 학습 콘텐츠">${isAll||state.filter==='social'?courseCard('social'):''}${isAll||state.filter==='history'?courseCard('history'):''}</section><aside class="note-panel"><strong>학습 갈피를 펼쳐 보세요.</strong> 통합사회2의 다섯 주제와 한국사2의 경제 변화 연구소, 현대사 연표를 자유롭게 탐구하세요.</aside>`;
 }
 function switchTab(tab){state.tab=tab; renderModule();document.querySelector(`[data-tab="${tab}"][role=tab]`)?.focus({preventScroll:true});announce(document.querySelector(`[data-tab="${tab}"][role=tab]`)?.textContent+' 화면');}
 function renderModule(){
@@ -150,7 +150,7 @@ app.addEventListener('click',event=>{
   }
 
   switch(cmd.dataset.action){
-    case 'openCapitalism':window.GalpiCapitalism.open();break;case 'openHistory':window.GalpiHistory.open();break;case 'openIntervention':window.GalpiRipple.openGovernment();break;case 'openTrade':window.GalpiTrade.open();break;case 'openFinance':window.GalpiFinance.open();break;case 'openRipple':window.GalpiRipple.open();break;case 'openModule':openModule();break;case 'goHome':goHome();break;
+    case 'openCapitalism':window.GalpiCapitalism.open();break;case 'openModern':window.GalpiModern.open();break;case 'openHistory':window.GalpiHistory.open();break;case 'openIntervention':window.GalpiRipple.openGovernment();break;case 'openTrade':window.GalpiTrade.open();break;case 'openFinance':window.GalpiFinance.open();break;case 'openRipple':window.GalpiRipple.open();break;case 'openModule':openModule();break;case 'goHome':goHome();break;
     case 'conceptPrev':state.conceptStep=Math.max(0,state.conceptStep-1);renderBody();break;
     case 'conceptNext':state.conceptStep=(state.conceptStep+1)%conceptSteps.length;renderBody();break;
     case 'toggleThird':state.third=!state.third;renderBody();break;

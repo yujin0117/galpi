@@ -1,0 +1,90 @@
+#content > .modern-lesson {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: #f7f8f5;
+  padding: 12px clamp(10px, 2vw, 26px);
+  border-radius: 14px;
+}
+.modern-lesson .modern-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modern-lesson .classroom-view-control {
+  position: static;
+  min-height: 38px;
+  font-size: 14px;
+}
+.modern-lesson [data-classroom-slot] {
+  display: flex;
+}
+#modern-panel {
+  display: block;
+  min-width: 0;
+}
+.modern-lesson .page-return {
+  font-size: 14px;
+}
+@media print {
+  body:has(#modern-panel)
+    :is(
+      .topbar,
+      .footer,
+      .modern-toolbar,
+      .page-top,
+      .classroom-view-control,
+      #modern-record,
+      .skip-link
+    ) {
+    display: none !important;
+  }
+  body:has(#modern-panel) :is(.shell, #content, .modern-lesson, #modern-panel) {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+}
+@media print {
+  body:has(#modern-panel) :is(.galpi-board, .galpi-board-ink, .board-dialog) {
+    display: none !important;
+  }
+  body:has(#modern-panel) {
+    background: white !important;
+  }
+}
+
+@media screen {
+  #app.shell:has(#modern-panel) {
+    max-width: 1380px;
+  }
+  #content > .modern-lesson {
+    padding-top: 6px;
+    background: #f6f8f7;
+  }
+  .modern-lesson .modern-toolbar {
+    margin: 0 0 4px;
+  }
+  .modern-lesson .page-return,
+  .modern-lesson .classroom-view-control {
+    box-shadow: none;
+    border: 0;
+    background: transparent;
+    min-height: 34px;
+    padding: 5px;
+    color: #31584e;
+  }
+  .modern-lesson .page-return:hover,
+  .modern-lesson .classroom-view-control:hover {
+    background: #e5eee9;
+  }
+  [data-classroom-view] .modern-lesson .classroom-view-control {
+    background: #144f46;
+    color: white;
+  }
+}

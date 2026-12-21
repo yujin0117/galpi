@@ -23,6 +23,7 @@
 
   function setClassroom(enabled) {
     document.body.toggleAttribute('data-classroom-view', enabled);
+    currentPanel()?.shadowRoot?.host.toggleAttribute("data-focus", enabled);
     button.lastElementChild.textContent = enabled ? '집중 보기 종료' : '수업 집중 보기';
   }
 
@@ -51,7 +52,7 @@
 
   function readingPosition(panel) {
     const readingLine = Math.min(100, window.innerHeight / 4);
-    const candidates = panel.querySelectorAll('h2, h3, figure, [data-board-anchor], .ep-question-top');
+    const candidates = (panel.shadowRoot || panel).querySelectorAll('h2, h3, figure, [data-board-anchor], .ep-question-top');
     let anchor = panel;
     let offset = panel.getBoundingClientRect().top;
     for (const candidate of candidates) {
