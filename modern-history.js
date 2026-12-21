@@ -20,6 +20,7 @@
     ["이명박", "2008–2013"],
     ["박근혜", "2013–2017"],
     ["문재인", "2017–2022"],
+    ["윤석열", "2022–2025"],
   ];
   const sources = [
     [
@@ -151,9 +152,9 @@
     "외환 위기 극복과 남북 화해",
     "평화 번영과 남북 경제 협력",
     "성장 정책과 남북 관계의 긴장",
-    "경제 정책과 정치적 변화",
+    "세월호 참사와 대통령 탄핵",
     "남북 정상 회담과 평화 체제 모색",
-    "정치적 변화",
+    "비상계엄 선포와 대통령 탄핵",
   ];
   function eventText(v) {
     let m = v.match(/^(\d{4}(?:[–·]\d{4})?(?:년대)?(?:년)?)\s+(.+)$/);
@@ -212,7 +213,7 @@
       "4대강 살리기 사업",
     ],
     [
-      "일자리 중심 창조 경제",
+      "일자리 중심 창조 경제|2014.04.16 세월호 참사|2015.11.03 중·고등학교 역사 교과서 국정화 확정 고시",
       "2016 개성 공단 가동 전면 중단",
       "2017 대통령 탄핵 인용",
     ],
@@ -220,6 +221,11 @@
       "더불어 잘사는 경제",
       "2018 평창 동계 올림픽과 판문점 선언|2019 하노이 북·미 정상 회담 결렬",
       "코로나19 대응",
+    ],
+    [
+      "2022.10.29 이태원 참사|2023 용인 반도체 국가산업단지 조성 계획 발표",
+      "2022.08 북한 비핵화를 위한 ‘담대한 구상’ 발표",
+      "2022.05.10 제20대 대통령 취임|2024.12.03 비상계엄 선포|2024.12.04 국회의 계엄 해제 요구 결의 후 계엄 해제|2024.12.14 국회의 대통령 탄핵소추안 가결|2025.04.04 헌법재판소의 탄핵 인용으로 대통령 파면",
     ],
   ];
   const keys = [
@@ -241,8 +247,9 @@
     ],
     ["혁신 도시", "평화 번영|개성|10·4 남북 정상 선언", "지방 분권"],
     ["성장", "연평도", "4대강"],
-    ["창조", "개성", "탄핵"],
+    ["창조|세월호|국정화", "개성", "탄핵"],
     ["더불어", "판문점 선언|하노이", "코로나19"],
+    ["이태원|반도체", "담대한 구상", "제20대|비상계엄|국회|탄핵소추안|헌법재판소"],
   ];
   let calls = [],
     scope,
@@ -383,7 +390,7 @@ ${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 �
     "중화학 공업",
   ];
   function event(i, j, v, k) {
-    let [, y = "", t] = v.match(/^(?:(\d[0-9·~]*(?:년대 중반|년대)?) )?(.+)$/),
+    let [, y = "", t] = v.match(/^(?:(\d[0-9.·~]*(?:년대 중반|년대)?) )?(.+)$/),
       id = [level, i, j, k].join("_"),
       a = level ? t : keys[i][j].split("|")[k],
       doc = sources.findIndex((x) => v.includes(x[1])),
@@ -408,6 +415,8 @@ ${(!tab || gov < 0) && !wrong ? "<div class=jump>" + (backQ ? btn("← 문제 �
         html = `<button class=doclink data-doc="${doc}">${t} ↗</button>`;
       if (v.startsWith("1962~1971"))
         html += '<small class="plan-start">제1차는 군정기에 시작</small>';
+      if (v.startsWith("2025.04.04"))
+        html += '<a class="plan-start" href="https://ccourt.go.kr/site/kor/ex/bbs/View.do?bcIdx=4253958&cbIdx=1106" target="_blank" rel="noopener">헌법재판소 결정 요지 ↗</a>';
       if (pics && p >= 0) html += photoButton(photos[p]);
     }
     if (!y || (tab && !dates && level !== 2))
@@ -804,7 +813,7 @@ ${
       .attachShadow({ mode: "open" });
     scope.innerHTML =
       '<link rel="stylesheet" href="modern-history.css?v=4">' +
-      "<main><div class=hero><small>한국사 2　 /　 현대사　 <b>1948 – 2022</b></small><h1>대한민국, <span>시대를 잇다</span></h1><p>정부별로 정치와 경제, 남북 관계의 변화를 비교해 보세요.</p></div><nav></nav><div id=content></div></main><dialog id=docDialog></dialog>\n";
+      "<main><div class=hero><small>한국사 2　 /　 현대사　 <b>1948 – 2025</b></small><h1>대한민국, <span>시대를 잇다</span></h1><p>정부별로 정치와 경제, 남북 관계의 변화를 비교해 보세요.</p></div><nav></nav><div id=content></div></main><dialog id=docDialog></dialog>\n";
     $(".hero").insertAdjacentHTML(
       "beforeend",
       `<svg aria-hidden="true" class="river" viewBox="0 0 460 134" fill="none">
